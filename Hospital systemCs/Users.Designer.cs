@@ -1,16 +1,13 @@
-﻿namespace Hospital_systemCs
+﻿using System.Drawing;
+using System.Windows.Forms;
+using Hospital_systemCs.UI;
+
+namespace Hospital_systemCs
 {
     partial class Users
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,1067 +17,633 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
-            this.tabControl1 = new System.Windows.Forms.TabControl();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.UserID = new System.Windows.Forms.Label();
-            this.UserGender = new System.Windows.Forms.ComboBox();
-            this.btn_chooseJob = new System.Windows.Forms.Button();
-            this.UserJob = new System.Windows.Forms.TextBox();
-            this.IbUserJob = new System.Windows.Forms.Label();
-            this.btn_chooseClass = new System.Windows.Forms.Button();
-            this.UserClass = new System.Windows.Forms.TextBox();
-            this.IbUserClass = new System.Windows.Forms.Label();
-            this.UserAge = new System.Windows.Forms.TextBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.UserBalance = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.UserAddress = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.UserPhone = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.UserFullNAmecom = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.IbUserID = new System.Windows.Forms.Label();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.UserContractMonthSalary = new System.Windows.Forms.TextBox();
-            this.label15 = new System.Windows.Forms.Label();
-            this.UserFriTo = new System.Windows.Forms.DateTimePicker();
-            this.UserFriFrom = new System.Windows.Forms.DateTimePicker();
-            this.UserThuTo = new System.Windows.Forms.DateTimePicker();
-            this.UserThuFrom = new System.Windows.Forms.DateTimePicker();
-            this.UserWedTo = new System.Windows.Forms.DateTimePicker();
-            this.UserWedFrom = new System.Windows.Forms.DateTimePicker();
-            this.UserTueTo = new System.Windows.Forms.DateTimePicker();
-            this.UserTueFrom = new System.Windows.Forms.DateTimePicker();
-            this.UserMonTo = new System.Windows.Forms.DateTimePicker();
-            this.UserMonFrom = new System.Windows.Forms.DateTimePicker();
-            this.UserSunTo = new System.Windows.Forms.DateTimePicker();
-            this.UserSunFrom = new System.Windows.Forms.DateTimePicker();
-            this.UserSutTO = new System.Windows.Forms.DateTimePicker();
-            this.UserSutFrom = new System.Windows.Forms.DateTimePicker();
-            this.label14 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.UserFri = new System.Windows.Forms.CheckBox();
-            this.UserThu = new System.Windows.Forms.CheckBox();
-            this.UserWed = new System.Windows.Forms.CheckBox();
-            this.UserTue = new System.Windows.Forms.CheckBox();
-            this.UserMon = new System.Windows.Forms.CheckBox();
-            this.UserSun = new System.Windows.Forms.CheckBox();
-            this.UserSut = new System.Windows.Forms.CheckBox();
-            this.tabPage3 = new System.Windows.Forms.TabPage();
-            this.ck_password = new System.Windows.Forms.CheckBox();
-            this.UserPassword = new System.Windows.Forms.TextBox();
-            this.UserName = new System.Windows.Forms.TextBox();
-            this.UserForProgram = new System.Windows.Forms.CheckBox();
-            this.label18 = new System.Windows.Forms.Label();
-            this.label17 = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
-            this.tabPage4 = new System.Windows.Forms.TabPage();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.label21 = new System.Windows.Forms.Label();
-            this.label20 = new System.Windows.Forms.Label();
-            this.label19 = new System.Windows.Forms.Label();
-            this.dgv = new System.Windows.Forms.DataGridView();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.Column5 = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.label2 = new System.Windows.Forms.Label();
-            this.Ibl_count = new System.Windows.Forms.Label();
-            this.btn_new = new System.Windows.Forms.Button();
-            this.btn_save = new System.Windows.Forms.Button();
-            this.btn_update = new System.Windows.Forms.Button();
-            this.btn_delete = new System.Windows.Forms.Button();
-            this.btn_search = new System.Windows.Forms.Button();
-            this.btn_print = new System.Windows.Forms.Button();
-            this.btn_close = new System.Windows.Forms.Button();
-            this.UserDOB = new System.Windows.Forms.DateTimePicker();
-            this.tabControl1.SuspendLayout();
-            this.tabPage1.SuspendLayout();
-            this.tabPage2.SuspendLayout();
-            this.tabPage3.SuspendLayout();
-            this.tabPage4.SuspendLayout();
+            this.tabControl1 = new TabControl();
+            this.tabPage1 = new TabPage();
+            this.tabPage2 = new TabPage();
+            this.tabPage3 = new TabPage();
+            this.tabPage4 = new TabPage();
+
+            this.UserID = new Label();
+            this.UserFullNAmecom = new TextBox();
+            this.UserGender = new ComboBox();
+            this.UserPhone = new TextBox();
+            this.UserAddress = new TextBox();
+            this.UserBalance = new TextBox();
+            this.UserDOB = new DateTimePicker();
+            this.UserAge = new TextBox();
+            this.UserClass = new TextBox();
+            this.btn_chooseClass = new Button();
+            this.IbUserClass = new Label();
+            this.UserJob = new TextBox();
+            this.btn_chooseJob = new Button();
+            this.IbUserJob = new Label();
+
+            this.UserContractMonthSalary = new TextBox();
+            this.UserSut = new CheckBox();
+            this.UserSutFrom = new DateTimePicker();
+            this.UserSutTO = new DateTimePicker();
+            this.UserSun = new CheckBox();
+            this.UserSunFrom = new DateTimePicker();
+            this.UserSunTo = new DateTimePicker();
+            this.UserMon = new CheckBox();
+            this.UserMonFrom = new DateTimePicker();
+            this.UserMonTo = new DateTimePicker();
+            this.UserTue = new CheckBox();
+            this.UserTueFrom = new DateTimePicker();
+            this.UserTueTo = new DateTimePicker();
+            this.UserWed = new CheckBox();
+            this.UserWedFrom = new DateTimePicker();
+            this.UserWedTo = new DateTimePicker();
+            this.UserThu = new CheckBox();
+            this.UserThuFrom = new DateTimePicker();
+            this.UserThuTo = new DateTimePicker();
+            this.UserFri = new CheckBox();
+            this.UserFriFrom = new DateTimePicker();
+            this.UserFriTo = new DateTimePicker();
+
+            this.UserForProgram = new CheckBox();
+            this.UserName = new TextBox();
+            this.UserPassword = new TextBox();
+            this.ck_password = new CheckBox();
+
+            this.textBox1 = new TextBox();
+            this.textBox3 = new TextBox();
+            this.textBox2 = new TextBox();
+
+            this.dgv = new DataGridView();
+            this.Column1 = new DataGridViewTextBoxColumn();
+            this.Column2 = new DataGridViewTextBoxColumn();
+            this.Column3 = new DataGridViewTextBoxColumn();
+            this.Column4 = new DataGridViewButtonColumn();
+            this.Column5 = new DataGridViewButtonColumn();
+
+            this.Ibl_count = new Label();
+            this.btn_new = new Button();
+            this.btn_save = new Button();
+            this.btn_update = new Button();
+            this.btn_delete = new Button();
+            this.btn_search = new Button();
+            this.btn_print = new Button();
+            this.btn_close = new Button();
+
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
+            this.tabControl1.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // label1
-            // 
-            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.label1.Font = new System.Drawing.Font("Tahoma", 14F, System.Drawing.FontStyle.Bold);
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(279, 9);
-            this.label1.Name = "label1";
-            this.label1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.label1.Size = new System.Drawing.Size(262, 78);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "موظف جديد";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // tabControl1
-            // 
-            this.tabControl1.Controls.Add(this.tabPage1);
-            this.tabControl1.Controls.Add(this.tabPage2);
-            this.tabControl1.Controls.Add(this.tabPage3);
-            this.tabControl1.Controls.Add(this.tabPage4);
-            this.tabControl1.Location = new System.Drawing.Point(-4, 111);
-            this.tabControl1.Name = "tabControl1";
-            this.tabControl1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+
+            AppTheme.ConfigureForm(this, "إدارة الموظفين", 1040, 720, 920, 640);
+
+            var header = AppTheme.CreateHeaderBanner("إدارة بيانات الموظفين", "البيانات الشخصية · الراتب والدوام · صلاحية الدخول · الإجازات");
+
+            var rootLayout = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(14),
+                ColumnCount = 1,
+                RowCount = 4
+            };
+            rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 252F));
+            rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
+            rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+
+            // Tabs
+            this.tabControl1.Dock = DockStyle.Fill;
+            this.tabControl1.Font = AppTheme.LabelBoldFont;
+            this.tabControl1.RightToLeft = RightToLeft.Yes;
             this.tabControl1.RightToLeftLayout = true;
-            this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(838, 211);
-            this.tabControl1.TabIndex = 1;
-            // 
-            // tabPage1
-            // 
-            this.tabPage1.BackColor = System.Drawing.Color.Silver;
-            this.tabPage1.Controls.Add(this.UserDOB);
-            this.tabPage1.Controls.Add(this.UserID);
-            this.tabPage1.Controls.Add(this.UserGender);
-            this.tabPage1.Controls.Add(this.btn_chooseJob);
-            this.tabPage1.Controls.Add(this.UserJob);
-            this.tabPage1.Controls.Add(this.IbUserJob);
-            this.tabPage1.Controls.Add(this.btn_chooseClass);
-            this.tabPage1.Controls.Add(this.UserClass);
-            this.tabPage1.Controls.Add(this.IbUserClass);
-            this.tabPage1.Controls.Add(this.UserAge);
-            this.tabPage1.Controls.Add(this.label9);
-            this.tabPage1.Controls.Add(this.label8);
-            this.tabPage1.Controls.Add(this.UserBalance);
-            this.tabPage1.Controls.Add(this.label7);
-            this.tabPage1.Controls.Add(this.UserAddress);
-            this.tabPage1.Controls.Add(this.label6);
-            this.tabPage1.Controls.Add(this.UserPhone);
-            this.tabPage1.Controls.Add(this.label5);
-            this.tabPage1.Controls.Add(this.label4);
-            this.tabPage1.Controls.Add(this.UserFullNAmecom);
-            this.tabPage1.Controls.Add(this.label3);
-            this.tabPage1.Controls.Add(this.IbUserID);
-            this.tabPage1.Location = new System.Drawing.Point(4, 25);
-            this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.tabPage1.Size = new System.Drawing.Size(830, 182);
-            this.tabPage1.TabIndex = 0;
-            this.tabPage1.Text = "البيانات الشخصيه";
-            // 
-            // UserID
-            // 
-            this.UserID.BackColor = System.Drawing.Color.DarkGray;
-            this.UserID.Location = new System.Drawing.Point(614, 3);
-            this.UserID.Name = "UserID";
-            this.UserID.Size = new System.Drawing.Size(91, 23);
-            this.UserID.TabIndex = 23;
-            this.UserID.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // UserGender
-            // 
-            this.UserGender.FormattingEnabled = true;
-            this.UserGender.Items.AddRange(new object[] {
-            "ذكر",
-            "أنثى"});
-            this.UserGender.Location = new System.Drawing.Point(614, 34);
-            this.UserGender.Name = "UserGender";
-            this.UserGender.Size = new System.Drawing.Size(100, 24);
-            this.UserGender.TabIndex = 20;
-            // 
-            // btn_chooseJob
-            // 
-            this.btn_chooseJob.Location = new System.Drawing.Point(505, 138);
-            this.btn_chooseJob.Name = "btn_chooseJob";
-            this.btn_chooseJob.Size = new System.Drawing.Size(75, 23);
-            this.btn_chooseJob.TabIndex = 19;
-            this.btn_chooseJob.Text = "000";
-            this.btn_chooseJob.UseVisualStyleBackColor = true;
-            this.btn_chooseJob.Click += new System.EventHandler(this.btn_chooseJob_Click);
-            // 
-            // UserJob
-            // 
-            this.UserJob.Location = new System.Drawing.Point(599, 137);
-            this.UserJob.Name = "UserJob";
-            this.UserJob.Size = new System.Drawing.Size(126, 24);
-            this.UserJob.TabIndex = 18;
-            // 
-            // IbUserJob
-            // 
-            this.IbUserJob.BackColor = System.Drawing.Color.DarkGray;
-            this.IbUserJob.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.IbUserJob.Location = new System.Drawing.Point(736, 132);
-            this.IbUserJob.Name = "IbUserJob";
-            this.IbUserJob.Size = new System.Drawing.Size(91, 23);
-            this.IbUserJob.TabIndex = 17;
-            this.IbUserJob.Text = "الوظيفه";
-            this.IbUserJob.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.IbUserJob.Click += new System.EventHandler(this.IbUserJob_Click);
-            // 
-            // btn_chooseClass
-            // 
-            this.btn_chooseClass.Location = new System.Drawing.Point(506, 108);
-            this.btn_chooseClass.Name = "btn_chooseClass";
-            this.btn_chooseClass.Size = new System.Drawing.Size(75, 23);
-            this.btn_chooseClass.TabIndex = 16;
-            this.btn_chooseClass.Text = "000";
-            this.btn_chooseClass.UseVisualStyleBackColor = true;
-            this.btn_chooseClass.Click += new System.EventHandler(this.btn_chooseClass_Click);
-            // 
-            // UserClass
-            // 
-            this.UserClass.Location = new System.Drawing.Point(599, 107);
-            this.UserClass.Name = "UserClass";
-            this.UserClass.Size = new System.Drawing.Size(126, 24);
-            this.UserClass.TabIndex = 15;
-            // 
-            // IbUserClass
-            // 
-            this.IbUserClass.BackColor = System.Drawing.Color.DarkGray;
-            this.IbUserClass.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.IbUserClass.Location = new System.Drawing.Point(733, 97);
-            this.IbUserClass.Name = "IbUserClass";
-            this.IbUserClass.Size = new System.Drawing.Size(91, 23);
-            this.IbUserClass.TabIndex = 14;
-            this.IbUserClass.Text = "القسم التابع";
-            this.IbUserClass.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.IbUserClass.Click += new System.EventHandler(this.IbUserClass_Click);
-            // 
-            // UserAge
-            // 
-            this.UserAge.Location = new System.Drawing.Point(32, 71);
-            this.UserAge.Name = "UserAge";
-            this.UserAge.ReadOnly = true;
-            this.UserAge.Size = new System.Drawing.Size(215, 24);
-            this.UserAge.TabIndex = 13;
-            // 
-            // label9
-            // 
-            this.label9.BackColor = System.Drawing.Color.DarkGray;
-            this.label9.Location = new System.Drawing.Point(253, 71);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(91, 23);
-            this.label9.TabIndex = 12;
-            this.label9.Text = "العمر";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label8
-            // 
-            this.label8.BackColor = System.Drawing.Color.DarkGray;
-            this.label8.Location = new System.Drawing.Point(506, 69);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(91, 23);
-            this.label8.TabIndex = 11;
-            this.label8.Text = "تاريخ الميلاد";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // UserBalance
-            // 
-            this.UserBalance.Location = new System.Drawing.Point(614, 61);
-            this.UserBalance.Name = "UserBalance";
-            this.UserBalance.Size = new System.Drawing.Size(100, 24);
-            this.UserBalance.TabIndex = 10;
-            // 
-            // label7
-            // 
-            this.label7.BackColor = System.Drawing.Color.DarkGray;
-            this.label7.Location = new System.Drawing.Point(733, 62);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(91, 23);
-            this.label7.TabIndex = 9;
-            this.label7.Text = "الرصيد الحالي";
-            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // UserAddress
-            // 
-            this.UserAddress.Location = new System.Drawing.Point(12, 35);
-            this.UserAddress.Name = "UserAddress";
-            this.UserAddress.Size = new System.Drawing.Size(258, 24);
-            this.UserAddress.TabIndex = 8;
-            // 
-            // label6
-            // 
-            this.label6.BackColor = System.Drawing.Color.DarkGray;
-            this.label6.Location = new System.Drawing.Point(276, 34);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(91, 23);
-            this.label6.TabIndex = 7;
-            this.label6.Text = "العنوان";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // UserPhone
-            // 
-            this.UserPhone.Location = new System.Drawing.Point(373, 34);
-            this.UserPhone.Name = "UserPhone";
-            this.UserPhone.Size = new System.Drawing.Size(127, 24);
-            this.UserPhone.TabIndex = 6;
-            // 
-            // label5
-            // 
-            this.label5.BackColor = System.Drawing.Color.DarkGray;
-            this.label5.Location = new System.Drawing.Point(506, 39);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(91, 23);
-            this.label5.TabIndex = 5;
-            this.label5.Text = "التلفون";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label4
-            // 
-            this.label4.BackColor = System.Drawing.Color.DarkGray;
-            this.label4.Location = new System.Drawing.Point(733, 34);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(91, 23);
-            this.label4.TabIndex = 4;
-            this.label4.Text = "النوع";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // UserFullNAmecom
-            // 
-            this.UserFullNAmecom.Location = new System.Drawing.Point(6, 3);
-            this.UserFullNAmecom.Name = "UserFullNAmecom";
-            this.UserFullNAmecom.Size = new System.Drawing.Size(493, 24);
-            this.UserFullNAmecom.TabIndex = 3;
-            // 
-            // label3
-            // 
-            this.label3.BackColor = System.Drawing.Color.DarkGray;
-            this.label3.Location = new System.Drawing.Point(505, 4);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(91, 23);
-            this.label3.TabIndex = 2;
-            this.label3.Text = "اسم الموظف";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // IbUserID
-            // 
-            this.IbUserID.BackColor = System.Drawing.Color.DarkGray;
-            this.IbUserID.Location = new System.Drawing.Point(733, 4);
-            this.IbUserID.Name = "IbUserID";
-            this.IbUserID.Size = new System.Drawing.Size(91, 23);
-            this.IbUserID.TabIndex = 0;
-            this.IbUserID.Text = "مسلسل";
-            this.IbUserID.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // tabPage2
-            // 
-            this.tabPage2.BackColor = System.Drawing.Color.Silver;
-            this.tabPage2.Controls.Add(this.UserContractMonthSalary);
-            this.tabPage2.Controls.Add(this.label15);
-            this.tabPage2.Controls.Add(this.UserFriTo);
-            this.tabPage2.Controls.Add(this.UserFriFrom);
-            this.tabPage2.Controls.Add(this.UserThuTo);
-            this.tabPage2.Controls.Add(this.UserThuFrom);
-            this.tabPage2.Controls.Add(this.UserWedTo);
-            this.tabPage2.Controls.Add(this.UserWedFrom);
-            this.tabPage2.Controls.Add(this.UserTueTo);
-            this.tabPage2.Controls.Add(this.UserTueFrom);
-            this.tabPage2.Controls.Add(this.UserMonTo);
-            this.tabPage2.Controls.Add(this.UserMonFrom);
-            this.tabPage2.Controls.Add(this.UserSunTo);
-            this.tabPage2.Controls.Add(this.UserSunFrom);
-            this.tabPage2.Controls.Add(this.UserSutTO);
-            this.tabPage2.Controls.Add(this.UserSutFrom);
-            this.tabPage2.Controls.Add(this.label14);
-            this.tabPage2.Controls.Add(this.label13);
-            this.tabPage2.Controls.Add(this.label12);
-            this.tabPage2.Controls.Add(this.UserFri);
-            this.tabPage2.Controls.Add(this.UserThu);
-            this.tabPage2.Controls.Add(this.UserWed);
-            this.tabPage2.Controls.Add(this.UserTue);
-            this.tabPage2.Controls.Add(this.UserMon);
-            this.tabPage2.Controls.Add(this.UserSun);
-            this.tabPage2.Controls.Add(this.UserSut);
-            this.tabPage2.Location = new System.Drawing.Point(4, 25);
-            this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(830, 182);
-            this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "الراتب ومواعيد العمل";
-            this.tabPage2.Click += new System.EventHandler(this.tabPage2_Click);
-            // 
-            // UserContractMonthSalary
-            // 
-            this.UserContractMonthSalary.Location = new System.Drawing.Point(332, 117);
-            this.UserContractMonthSalary.Name = "UserContractMonthSalary";
-            this.UserContractMonthSalary.Size = new System.Drawing.Size(100, 24);
-            this.UserContractMonthSalary.TabIndex = 25;
-            // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(333, 97);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(93, 17);
-            this.label15.TabIndex = 24;
-            this.label15.Text = "الراتب الشهري";
-            // 
-            // UserFriTo
-            // 
-            this.UserFriTo.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserFriTo.Location = new System.Drawing.Point(24, 49);
-            this.UserFriTo.Name = "UserFriTo";
-            this.UserFriTo.Size = new System.Drawing.Size(93, 24);
-            this.UserFriTo.TabIndex = 23;
-            // 
-            // UserFriFrom
-            // 
-            this.UserFriFrom.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserFriFrom.Location = new System.Drawing.Point(24, 27);
-            this.UserFriFrom.Name = "UserFriFrom";
-            this.UserFriFrom.Size = new System.Drawing.Size(93, 24);
-            this.UserFriFrom.TabIndex = 22;
-            // 
-            // UserThuTo
-            // 
-            this.UserThuTo.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserThuTo.Location = new System.Drawing.Point(124, 48);
-            this.UserThuTo.Name = "UserThuTo";
-            this.UserThuTo.Size = new System.Drawing.Size(92, 24);
-            this.UserThuTo.TabIndex = 21;
-            // 
-            // UserThuFrom
-            // 
-            this.UserThuFrom.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserThuFrom.Location = new System.Drawing.Point(123, 25);
-            this.UserThuFrom.Name = "UserThuFrom";
-            this.UserThuFrom.Size = new System.Drawing.Size(92, 24);
-            this.UserThuFrom.TabIndex = 20;
-            // 
-            // UserWedTo
-            // 
-            this.UserWedTo.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserWedTo.Location = new System.Drawing.Point(221, 49);
-            this.UserWedTo.Name = "UserWedTo";
-            this.UserWedTo.Size = new System.Drawing.Size(96, 24);
-            this.UserWedTo.TabIndex = 19;
-            // 
-            // UserWedFrom
-            // 
-            this.UserWedFrom.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserWedFrom.Location = new System.Drawing.Point(221, 25);
-            this.UserWedFrom.Name = "UserWedFrom";
-            this.UserWedFrom.Size = new System.Drawing.Size(96, 24);
-            this.UserWedFrom.TabIndex = 18;
-            // 
-            // UserTueTo
-            // 
-            this.UserTueTo.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserTueTo.Location = new System.Drawing.Point(319, 49);
-            this.UserTueTo.Name = "UserTueTo";
-            this.UserTueTo.Size = new System.Drawing.Size(104, 24);
-            this.UserTueTo.TabIndex = 17;
-            // 
-            // UserTueFrom
-            // 
-            this.UserTueFrom.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserTueFrom.Location = new System.Drawing.Point(319, 25);
-            this.UserTueFrom.Name = "UserTueFrom";
-            this.UserTueFrom.Size = new System.Drawing.Size(104, 24);
-            this.UserTueFrom.TabIndex = 16;
-            // 
-            // UserMonTo
-            // 
-            this.UserMonTo.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserMonTo.Location = new System.Drawing.Point(428, 49);
-            this.UserMonTo.Name = "UserMonTo";
-            this.UserMonTo.Size = new System.Drawing.Size(100, 24);
-            this.UserMonTo.TabIndex = 15;
-            // 
-            // UserMonFrom
-            // 
-            this.UserMonFrom.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserMonFrom.Location = new System.Drawing.Point(428, 25);
-            this.UserMonFrom.Name = "UserMonFrom";
-            this.UserMonFrom.Size = new System.Drawing.Size(100, 24);
-            this.UserMonFrom.TabIndex = 14;
-            // 
-            // UserSunTo
-            // 
-            this.UserSunTo.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserSunTo.Location = new System.Drawing.Point(534, 55);
-            this.UserSunTo.Name = "UserSunTo";
-            this.UserSunTo.Size = new System.Drawing.Size(100, 24);
-            this.UserSunTo.TabIndex = 13;
-            // 
-            // UserSunFrom
-            // 
-            this.UserSunFrom.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserSunFrom.Location = new System.Drawing.Point(534, 27);
-            this.UserSunFrom.Name = "UserSunFrom";
-            this.UserSunFrom.Size = new System.Drawing.Size(100, 24);
-            this.UserSunFrom.TabIndex = 12;
-            // 
-            // UserSutTO
-            // 
-            this.UserSutTO.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserSutTO.Location = new System.Drawing.Point(638, 55);
-            this.UserSutTO.Name = "UserSutTO";
-            this.UserSutTO.Size = new System.Drawing.Size(100, 24);
-            this.UserSutTO.TabIndex = 11;
-            // 
-            // UserSutFrom
-            // 
-            this.UserSutFrom.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.UserSutFrom.Location = new System.Drawing.Point(638, 27);
-            this.UserSutFrom.Name = "UserSutFrom";
-            this.UserSutFrom.Size = new System.Drawing.Size(100, 24);
-            this.UserSutFrom.TabIndex = 10;
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(741, 55);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(82, 17);
-            this.label14.TabIndex = 9;
-            this.label14.Text = "حتى الساعة";
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.Location = new System.Drawing.Point(744, 27);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(72, 17);
-            this.label13.TabIndex = 8;
-            this.label13.Text = "من الساعة";
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(768, 4);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(34, 17);
-            this.label12.TabIndex = 7;
-            this.label12.Text = "اليوم";
-            // 
-            // UserFri
-            // 
-            this.UserFri.AutoSize = true;
-            this.UserFri.Location = new System.Drawing.Point(46, 6);
-            this.UserFri.Name = "UserFri";
-            this.UserFri.Size = new System.Drawing.Size(71, 21);
-            this.UserFri.TabIndex = 6;
-            this.UserFri.Text = "الجمعة";
-            this.UserFri.UseVisualStyleBackColor = true;
-            // 
-            // UserThu
-            // 
-            this.UserThu.AutoSize = true;
-            this.UserThu.Location = new System.Drawing.Point(137, 3);
-            this.UserThu.Name = "UserThu";
-            this.UserThu.Size = new System.Drawing.Size(79, 21);
-            this.UserThu.TabIndex = 5;
-            this.UserThu.Text = "الخميس";
-            this.UserThu.UseVisualStyleBackColor = true;
-            // 
-            // UserWed
-            // 
-            this.UserWed.AutoSize = true;
-            this.UserWed.Location = new System.Drawing.Point(250, 0);
-            this.UserWed.Name = "UserWed";
-            this.UserWed.Size = new System.Drawing.Size(67, 21);
-            this.UserWed.TabIndex = 4;
-            this.UserWed.Text = "الاربعاء";
-            this.UserWed.UseVisualStyleBackColor = true;
-            // 
-            // UserTue
-            // 
-            this.UserTue.AutoSize = true;
-            this.UserTue.Location = new System.Drawing.Point(358, 1);
-            this.UserTue.Name = "UserTue";
-            this.UserTue.Size = new System.Drawing.Size(65, 21);
-            this.UserTue.TabIndex = 3;
-            this.UserTue.Text = "الثلاثاء";
-            this.UserTue.UseVisualStyleBackColor = true;
-            // 
-            // UserMon
-            // 
-            this.UserMon.AutoSize = true;
-            this.UserMon.Location = new System.Drawing.Point(461, 6);
-            this.UserMon.Name = "UserMon";
-            this.UserMon.Size = new System.Drawing.Size(67, 21);
-            this.UserMon.TabIndex = 2;
-            this.UserMon.Text = "الاثنين";
-            this.UserMon.UseVisualStyleBackColor = true;
-            // 
-            // UserSun
-            // 
-            this.UserSun.AutoSize = true;
-            this.UserSun.Location = new System.Drawing.Point(575, 0);
-            this.UserSun.Name = "UserSun";
-            this.UserSun.Size = new System.Drawing.Size(59, 21);
-            this.UserSun.TabIndex = 1;
-            this.UserSun.Text = "الاحد";
-            this.UserSun.UseVisualStyleBackColor = true;
-            // 
-            // UserSut
-            // 
-            this.UserSut.AutoSize = true;
-            this.UserSut.Location = new System.Drawing.Point(668, 3);
-            this.UserSut.Name = "UserSut";
-            this.UserSut.Size = new System.Drawing.Size(70, 21);
-            this.UserSut.TabIndex = 0;
-            this.UserSut.Text = "السبت";
-            this.UserSut.UseVisualStyleBackColor = true;
-            this.UserSut.CheckedChanged += new System.EventHandler(this.UserSut_CheckedChanged);
-            // 
-            // tabPage3
-            // 
-            this.tabPage3.BackColor = System.Drawing.Color.Silver;
-            this.tabPage3.Controls.Add(this.ck_password);
-            this.tabPage3.Controls.Add(this.UserPassword);
-            this.tabPage3.Controls.Add(this.UserName);
-            this.tabPage3.Controls.Add(this.UserForProgram);
-            this.tabPage3.Controls.Add(this.label18);
-            this.tabPage3.Controls.Add(this.label17);
-            this.tabPage3.Controls.Add(this.label16);
-            this.tabPage3.Location = new System.Drawing.Point(4, 25);
-            this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Size = new System.Drawing.Size(830, 182);
-            this.tabPage3.TabIndex = 2;
-            this.tabPage3.Text = "اضافة مستخدم";
-            // 
-            // ck_password
-            // 
-            this.ck_password.AutoSize = true;
-            this.ck_password.Location = new System.Drawing.Point(320, 78);
-            this.ck_password.Name = "ck_password";
-            this.ck_password.Size = new System.Drawing.Size(62, 21);
-            this.ck_password.TabIndex = 6;
-            this.ck_password.Text = "show";
-            this.ck_password.UseVisualStyleBackColor = true;
-            this.ck_password.CheckedChanged += new System.EventHandler(this.ck_password_CheckedChanged);
-            // 
-            // UserPassword
-            // 
-            this.UserPassword.Enabled = false;
-            this.UserPassword.Location = new System.Drawing.Point(388, 76);
-            this.UserPassword.Name = "UserPassword";
-            this.UserPassword.Size = new System.Drawing.Size(163, 24);
-            this.UserPassword.TabIndex = 5;
-            this.UserPassword.UseSystemPasswordChar = true;
-            // 
-            // UserName
-            // 
-            this.UserName.Enabled = false;
-            this.UserName.Location = new System.Drawing.Point(320, 44);
-            this.UserName.Name = "UserName";
-            this.UserName.Size = new System.Drawing.Size(231, 24);
-            this.UserName.TabIndex = 4;
-            // 
-            // UserForProgram
-            // 
-            this.UserForProgram.AutoSize = true;
-            this.UserForProgram.Location = new System.Drawing.Point(463, 13);
-            this.UserForProgram.Name = "UserForProgram";
-            this.UserForProgram.Size = new System.Drawing.Size(18, 17);
-            this.UserForProgram.TabIndex = 3;
-            this.UserForProgram.UseVisualStyleBackColor = true;
-            this.UserForProgram.CheckedChanged += new System.EventHandler(this.UserForProgram_CheckedChanged);
-            // 
-            // label18
-            // 
-            this.label18.BackColor = System.Drawing.Color.Silver;
-            this.label18.Location = new System.Drawing.Point(557, 76);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(118, 20);
-            this.label18.TabIndex = 2;
-            this.label18.Text = "كلمة المرور";
-            // 
-            // label17
-            // 
-            this.label17.BackColor = System.Drawing.Color.Silver;
-            this.label17.Location = new System.Drawing.Point(557, 44);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(118, 20);
-            this.label17.TabIndex = 1;
-            this.label17.Text = "اسم المستخدم";
-            // 
-            // label16
-            // 
-            this.label16.BackColor = System.Drawing.Color.Silver;
-            this.label16.Location = new System.Drawing.Point(557, 13);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(118, 20);
-            this.label16.TabIndex = 0;
-            this.label16.Text = "مستخدم البرنامج";
-            // 
-            // tabPage4
-            // 
-            this.tabPage4.BackColor = System.Drawing.Color.Silver;
-            this.tabPage4.Controls.Add(this.textBox3);
-            this.tabPage4.Controls.Add(this.textBox2);
-            this.tabPage4.Controls.Add(this.textBox1);
-            this.tabPage4.Controls.Add(this.label21);
-            this.tabPage4.Controls.Add(this.label20);
-            this.tabPage4.Controls.Add(this.label19);
-            this.tabPage4.Location = new System.Drawing.Point(4, 25);
-            this.tabPage4.Name = "tabPage4";
-            this.tabPage4.Size = new System.Drawing.Size(830, 182);
-            this.tabPage4.TabIndex = 3;
-            this.tabPage4.Text = "الاجازات";
-            // 
-            // textBox3
-            // 
-            this.textBox3.Location = new System.Drawing.Point(320, 57);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(180, 24);
-            this.textBox3.TabIndex = 5;
-            this.textBox3.Text = "0";
-            this.textBox3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.textBox3.TextChanged += new System.EventHandler(this.VacationBalance_TextChanged);
-            // 
-            // textBox2
-            // 
-            this.textBox2.Location = new System.Drawing.Point(320, 92);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.ReadOnly = true;
-            this.textBox2.Size = new System.Drawing.Size(180, 24);
-            this.textBox2.TabIndex = 4;
-            this.textBox2.Text = "0";
-            this.textBox2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(320, 20);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(180, 24);
-            this.textBox1.TabIndex = 3;
-            this.textBox1.Text = "0";
-            this.textBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.textBox1.TextChanged += new System.EventHandler(this.VacationBalance_TextChanged);
-            // 
-            // label21
-            // 
-            this.label21.BackColor = System.Drawing.Color.Silver;
-            this.label21.Location = new System.Drawing.Point(521, 84);
-            this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(154, 32);
-            this.label21.TabIndex = 2;
-            this.label21.Text = "رصيد الكل";
-            this.label21.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label20
-            // 
-            this.label20.BackColor = System.Drawing.Color.Silver;
-            this.label20.Location = new System.Drawing.Point(523, 52);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(154, 32);
-            this.label20.TabIndex = 1;
-            this.label20.Text = "رصيد الاجازات العارضة";
-            this.label20.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label19
-            // 
-            this.label19.Location = new System.Drawing.Point(523, 20);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(152, 32);
-            this.label19.TabIndex = 0;
-            this.label19.Text = "رصيد الاجازات الاعتيادية";
-            this.label19.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // dgv
-            // 
-            this.dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgv.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Column1,
-            this.Column2,
-            this.Column3,
-            this.Column4,
-            this.Column5});
-            this.dgv.Location = new System.Drawing.Point(0, 328);
-            this.dgv.Name = "dgv";
-            this.dgv.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.dgv.RowHeadersWidth = 51;
-            this.dgv.RowTemplate.Height = 26;
-            this.dgv.AllowUserToAddRows = false;
-            this.dgv.ReadOnly = true;
-            this.dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgv.Size = new System.Drawing.Size(841, 150);
-            this.dgv.TabIndex = 2;
-            this.dgv.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellContentClick);
-            // 
-            // Column1
-            // 
-            this.Column1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.tabControl1.Controls.AddRange(new TabPage[] {
+                this.tabPage1, this.tabPage2, this.tabPage3, this.tabPage4
+            });
+
+            BuildPersonalTab();
+            BuildScheduleTab();
+            BuildAccountTab();
+            BuildVacationTab();
+
+            // Grid Card
+            var gridCard = AppTheme.CreateCardPanel(new Padding(8));
+            AppTheme.StyleGrid(this.dgv);
+            this.dgv.Dock = DockStyle.Fill;
+
+            this.Column1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             this.Column1.DataPropertyName = "UserID";
             this.Column1.HeaderText = "كود الموظف";
-            this.Column1.MinimumWidth = 6;
-            this.Column1.Name = "Column1";
-            // 
-            // Column2
-            // 
-            this.Column2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column1.FillWeight = 15F;
+
+            this.Column2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             this.Column2.DataPropertyName = "UserFullName";
-            this.Column2.HeaderText = "الموظف";
-            this.Column2.MinimumWidth = 6;
-            this.Column2.Name = "Column2";
-            // 
-            // Column3
-            // 
-            this.Column3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column2.HeaderText = "اسم الموظف";
+            this.Column2.FillWeight = 40F;
+
+            this.Column3.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             this.Column3.DataPropertyName = "UserGender";
             this.Column3.HeaderText = "النوع";
-            this.Column3.MinimumWidth = 6;
-            this.Column3.Name = "Column3";
-            // 
-            // Column4
-            // 
-            this.Column4.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column3.FillWeight = 15F;
+
+            this.Column4.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             this.Column4.HeaderText = "عرض";
-            this.Column4.MinimumWidth = 6;
-            this.Column4.Name = "Column4";
-            this.Column4.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Column4.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
             this.Column4.Text = "عرض";
-            this.Column4.ToolTipText = "عرض";
             this.Column4.UseColumnTextForButtonValue = true;
-            // 
-            // Column5
-            // 
-            this.Column5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column4.FillWeight = 15F;
+
+            this.Column5.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             this.Column5.HeaderText = "طباعة";
-            this.Column5.MinimumWidth = 6;
-            this.Column5.Name = "Column5";
-            this.Column5.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Column5.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
             this.Column5.Text = "طباعة";
             this.Column5.UseColumnTextForButtonValue = true;
-            // 
-            // label2
-            // 
-            this.label2.BackColor = System.Drawing.Color.DarkGray;
-            this.label2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label2.Location = new System.Drawing.Point(747, 492);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(91, 23);
-            this.label2.TabIndex = 24;
-            this.label2.Text = "عدد السجلات";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // Ibl_count
-            // 
-            this.Ibl_count.BackColor = System.Drawing.Color.DarkGray;
-            this.Ibl_count.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.Ibl_count.Location = new System.Drawing.Point(645, 492);
-            this.Ibl_count.Name = "Ibl_count";
-            this.Ibl_count.Size = new System.Drawing.Size(91, 23);
-            this.Ibl_count.TabIndex = 25;
-            this.Ibl_count.Text = "0";
-            this.Ibl_count.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // btn_new
-            // 
-            this.btn_new.Location = new System.Drawing.Point(761, 527);
-            this.btn_new.Name = "btn_new";
-            this.btn_new.Size = new System.Drawing.Size(87, 59);
-            this.btn_new.TabIndex = 26;
-            this.btn_new.Text = "جديد";
-            this.btn_new.UseVisualStyleBackColor = true;
-            this.btn_new.Click += new System.EventHandler(this.btn_new_Click);
-            // 
-            // btn_save
-            // 
-            this.btn_save.Location = new System.Drawing.Point(668, 527);
-            this.btn_save.Name = "btn_save";
-            this.btn_save.Size = new System.Drawing.Size(87, 59);
-            this.btn_save.TabIndex = 27;
-            this.btn_save.Text = "حفظ";
-            this.btn_save.UseVisualStyleBackColor = true;
-            this.btn_save.Click += new System.EventHandler(this.btn_save_Click);
-            // 
-            // btn_update
-            // 
-            this.btn_update.Location = new System.Drawing.Point(575, 527);
-            this.btn_update.Name = "btn_update";
-            this.btn_update.Size = new System.Drawing.Size(87, 59);
-            this.btn_update.TabIndex = 28;
-            this.btn_update.Text = "تعديل";
-            this.btn_update.UseVisualStyleBackColor = true;
-            this.btn_update.Click += new System.EventHandler(this.btn_update_Click);
-            // 
-            // btn_delete
-            // 
-            this.btn_delete.Location = new System.Drawing.Point(482, 527);
-            this.btn_delete.Name = "btn_delete";
-            this.btn_delete.Size = new System.Drawing.Size(87, 59);
-            this.btn_delete.TabIndex = 29;
-            this.btn_delete.Text = "حذف";
-            this.btn_delete.UseVisualStyleBackColor = true;
-            this.btn_delete.Click += new System.EventHandler(this.btn_delete_Click);
-            // 
-            // btn_search
-            // 
-            this.btn_search.Location = new System.Drawing.Point(389, 527);
-            this.btn_search.Name = "btn_search";
-            this.btn_search.Size = new System.Drawing.Size(87, 59);
-            this.btn_search.TabIndex = 30;
-            this.btn_search.Text = "بحث";
-            this.btn_search.UseVisualStyleBackColor = true;
-            this.btn_search.Click += new System.EventHandler(this.btn_search_Click);
-            // 
-            // btn_print
-            // 
-            this.btn_print.Location = new System.Drawing.Point(296, 527);
-            this.btn_print.Name = "btn_print";
-            this.btn_print.Size = new System.Drawing.Size(87, 59);
-            this.btn_print.TabIndex = 31;
-            this.btn_print.Text = "طباعة";
-            this.btn_print.UseVisualStyleBackColor = true;
-            this.btn_print.Click += new System.EventHandler(this.btn_print_Click);
-            // 
-            // btn_close
-            // 
-            this.btn_close.Location = new System.Drawing.Point(203, 527);
-            this.btn_close.Name = "btn_close";
-            this.btn_close.Size = new System.Drawing.Size(87, 59);
-            this.btn_close.TabIndex = 32;
-            this.btn_close.Text = "اغلاق";
-            this.btn_close.UseVisualStyleBackColor = true;
-            this.btn_close.Click += new System.EventHandler(this.btn_close_Click);
-            // 
-            // UserDOB
-            // 
-            this.UserDOB.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.UserDOB.Location = new System.Drawing.Point(350, 71);
-            this.UserDOB.Name = "UserDOB";
-            this.UserDOB.Size = new System.Drawing.Size(149, 24);
-            this.UserDOB.TabIndex = 24;
-            this.UserDOB.ValueChanged += new System.EventHandler(this.UserDOB_ValueChanged);
-            // 
-            // Users
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.SystemColors.ActiveBorder;
-            this.ClientSize = new System.Drawing.Size(862, 607);
-            this.Controls.Add(this.btn_close);
-            this.Controls.Add(this.btn_print);
-            this.Controls.Add(this.btn_search);
-            this.Controls.Add(this.btn_delete);
-            this.Controls.Add(this.btn_update);
-            this.Controls.Add(this.btn_save);
-            this.Controls.Add(this.btn_new);
-            this.Controls.Add(this.Ibl_count);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.dgv);
-            this.Controls.Add(this.tabControl1);
-            this.Controls.Add(this.label1);
-            this.MaximizeBox = false;
-            this.Name = "Users";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "إدارة الموظفين";
-            this.Load += new System.EventHandler(this.Users_Load);
-            this.tabControl1.ResumeLayout(false);
-            this.tabPage1.ResumeLayout(false);
-            this.tabPage1.PerformLayout();
-            this.tabPage2.ResumeLayout(false);
-            this.tabPage2.PerformLayout();
-            this.tabPage3.ResumeLayout(false);
-            this.tabPage3.PerformLayout();
-            this.tabPage4.ResumeLayout(false);
-            this.tabPage4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
-            this.ResumeLayout(false);
+            this.Column5.FillWeight = 15F;
 
+            this.dgv.Columns.AddRange(new DataGridViewColumn[] {
+                this.Column1, this.Column2, this.Column3, this.Column4, this.Column5
+            });
+            this.dgv.CellContentClick += new DataGridViewCellEventHandler(this.dgv_CellContentClick);
+            gridCard.Controls.Add(this.dgv);
+
+            // Count Footer
+            var countBar = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                FlowDirection = FlowDirection.LeftToRight
+            };
+            var lblCountCaption = new Label
+            {
+                Text = "عدد السجلات:",
+                Font = AppTheme.LabelBoldFont,
+                AutoSize = true,
+                Padding = new Padding(4, 6, 4, 2)
+            };
+            this.Ibl_count.Text = "0";
+            this.Ibl_count.Font = AppTheme.SectionFont;
+            this.Ibl_count.ForeColor = AppTheme.AccentPrimary;
+            this.Ibl_count.AutoSize = true;
+            this.Ibl_count.Padding = new Padding(8, 5, 8, 2);
+            countBar.Controls.Add(lblCountCaption);
+            countBar.Controls.Add(this.Ibl_count);
+
+            // Bottom Action Bar
+            var actionBar = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 7,
+                RowCount = 1
+            };
+            for (int i = 0; i < 7; i++)
+            {
+                actionBar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.28F));
+            }
+
+            ConfigureActionButton(this.btn_new, "جديد", AppTheme.StyleSecondaryButton, this.btn_new_Click);
+            ConfigureActionButton(this.btn_save, "حفظ", AppTheme.StylePrimaryButton, this.btn_save_Click);
+            ConfigureActionButton(this.btn_update, "تعديل", AppTheme.StyleSecondaryButton, this.btn_update_Click);
+            ConfigureActionButton(this.btn_delete, "حذف", AppTheme.StyleDangerButton, this.btn_delete_Click);
+            ConfigureActionButton(this.btn_search, "بحث", AppTheme.StyleSecondaryButton, this.btn_search_Click);
+            ConfigureActionButton(this.btn_print, "طباعة", AppTheme.StyleSecondaryButton, this.btn_print_Click);
+            ConfigureActionButton(this.btn_close, "إغلاق", AppTheme.StyleSecondaryButton, this.btn_close_Click);
+
+            actionBar.Controls.Add(this.btn_new, 0, 0);
+            actionBar.Controls.Add(this.btn_save, 1, 0);
+            actionBar.Controls.Add(this.btn_update, 2, 0);
+            actionBar.Controls.Add(this.btn_delete, 3, 0);
+            actionBar.Controls.Add(this.btn_search, 4, 0);
+            actionBar.Controls.Add(this.btn_print, 5, 0);
+            actionBar.Controls.Add(this.btn_close, 6, 0);
+
+            rootLayout.Controls.Add(this.tabControl1, 0, 0);
+            rootLayout.Controls.Add(gridCard, 0, 1);
+            rootLayout.Controls.Add(countBar, 0, 2);
+            rootLayout.Controls.Add(actionBar, 0, 3);
+
+            this.Controls.Add(rootLayout);
+            this.Controls.Add(header);
+            this.Name = "Users";
+            this.Load += new System.EventHandler(this.Users_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
+            this.tabControl1.ResumeLayout(false);
+            this.ResumeLayout(false);
         }
 
-        #endregion
+        private void BuildPersonalTab()
+        {
+            this.tabPage1.Text = "البيانات الشخصية";
+            this.tabPage1.BackColor = AppTheme.CardSurface;
+            this.tabPage1.Padding = new Padding(12);
 
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TabControl tabControl1;
-        private System.Windows.Forms.TabPage tabPage1;
-        private System.Windows.Forms.Label UserID;
-        private System.Windows.Forms.ComboBox UserGender;
-        private System.Windows.Forms.Button btn_chooseJob;
-        private System.Windows.Forms.TextBox UserJob;
-        private System.Windows.Forms.Label IbUserJob;
-        private System.Windows.Forms.Button btn_chooseClass;
-        private System.Windows.Forms.TextBox UserClass;
-        private System.Windows.Forms.Label IbUserClass;
-        private System.Windows.Forms.TextBox UserAge;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.TextBox UserBalance;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox UserAddress;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.TextBox UserPhone;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox UserFullNAmecom;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label IbUserID;
-        private System.Windows.Forms.TabPage tabPage2;
-        private System.Windows.Forms.TabPage tabPage3;
-        private System.Windows.Forms.TabPage tabPage4;
-        private System.Windows.Forms.DataGridView dgv;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label Ibl_count;
-        private System.Windows.Forms.Button btn_new;
-        private System.Windows.Forms.Button btn_save;
-        private System.Windows.Forms.Button btn_update;
-        private System.Windows.Forms.Button btn_delete;
-        private System.Windows.Forms.Button btn_search;
-        private System.Windows.Forms.Button btn_print;
-        private System.Windows.Forms.Button btn_close;
-        private System.Windows.Forms.TextBox UserContractMonthSalary;
-        private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.DateTimePicker UserFriTo;
-        private System.Windows.Forms.DateTimePicker UserFriFrom;
-        private System.Windows.Forms.DateTimePicker UserThuTo;
-        private System.Windows.Forms.DateTimePicker UserThuFrom;
-        private System.Windows.Forms.DateTimePicker UserWedTo;
-        private System.Windows.Forms.DateTimePicker UserWedFrom;
-        private System.Windows.Forms.DateTimePicker UserTueTo;
-        private System.Windows.Forms.DateTimePicker UserTueFrom;
-        private System.Windows.Forms.DateTimePicker UserMonTo;
-        private System.Windows.Forms.DateTimePicker UserMonFrom;
-        private System.Windows.Forms.DateTimePicker UserSunTo;
-        private System.Windows.Forms.DateTimePicker UserSunFrom;
-        private System.Windows.Forms.DateTimePicker UserSutTO;
-        private System.Windows.Forms.DateTimePicker UserSutFrom;
-        private System.Windows.Forms.Label label14;
-        private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.CheckBox UserFri;
-        private System.Windows.Forms.CheckBox UserThu;
-        private System.Windows.Forms.CheckBox UserWed;
-        private System.Windows.Forms.CheckBox UserTue;
-        private System.Windows.Forms.CheckBox UserMon;
-        private System.Windows.Forms.CheckBox UserSun;
-        private System.Windows.Forms.CheckBox UserSut;
-        private System.Windows.Forms.CheckBox ck_password;
-        private System.Windows.Forms.TextBox UserPassword;
-        private System.Windows.Forms.TextBox UserName;
-        private System.Windows.Forms.CheckBox UserForProgram;
-        private System.Windows.Forms.Label label18;
-        private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Label label21;
-        private System.Windows.Forms.Label label20;
-        private System.Windows.Forms.Label label19;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
-        private System.Windows.Forms.DataGridViewButtonColumn Column4;
-        private System.Windows.Forms.DataGridViewButtonColumn Column5;
-        private System.Windows.Forms.DateTimePicker UserDOB;
+            var grid = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 6,
+                RowCount = 4
+            };
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100F));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34F));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 95F));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33F));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 95F));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33F));
+
+            for (int r = 0; r < 4; r++)
+            {
+                grid.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+            }
+
+            // Row 0: ID & Full Name
+            this.UserID.BackColor = AppTheme.InputReadOnly;
+            this.UserID.BorderStyle = BorderStyle.FixedSingle;
+            this.UserID.Font = AppTheme.LabelBoldFont;
+            this.UserID.Dock = DockStyle.Fill;
+            this.UserID.Margin = new Padding(4, 6, 4, 6);
+            this.UserID.TextAlign = ContentAlignment.MiddleCenter;
+
+            AppTheme.StyleTextBox(this.UserFullNAmecom);
+            this.UserFullNAmecom.Dock = DockStyle.Fill;
+            this.UserFullNAmecom.Margin = new Padding(4, 6, 4, 6);
+
+            grid.Controls.Add(MakeFieldLabel("مسلسل"), 0, 0);
+            grid.Controls.Add(this.UserID, 1, 0);
+            grid.Controls.Add(MakeFieldLabel("اسم الموظف"), 2, 0);
+            grid.Controls.Add(this.UserFullNAmecom, 3, 0);
+            grid.SetColumnSpan(this.UserFullNAmecom, 3);
+
+            // Row 1: Gender, Phone, Address
+            this.UserGender.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.UserGender.Font = AppTheme.BodyFont;
+            this.UserGender.Items.AddRange(new object[] { "ذكر", "أنثى" });
+            this.UserGender.Dock = DockStyle.Fill;
+            this.UserGender.Margin = new Padding(4, 6, 4, 6);
+
+            AppTheme.StyleTextBox(this.UserPhone);
+            this.UserPhone.Dock = DockStyle.Fill;
+            this.UserPhone.Margin = new Padding(4, 6, 4, 6);
+
+            AppTheme.StyleTextBox(this.UserAddress);
+            this.UserAddress.Dock = DockStyle.Fill;
+            this.UserAddress.Margin = new Padding(4, 6, 4, 6);
+
+            grid.Controls.Add(MakeFieldLabel("النوع"), 0, 1);
+            grid.Controls.Add(this.UserGender, 1, 1);
+            grid.Controls.Add(MakeFieldLabel("الهاتف"), 2, 1);
+            grid.Controls.Add(this.UserPhone, 3, 1);
+            grid.Controls.Add(MakeFieldLabel("العنوان"), 4, 1);
+            grid.Controls.Add(this.UserAddress, 5, 1);
+
+            // Row 2: Balance, DOB, Age
+            AppTheme.StyleTextBox(this.UserBalance);
+            this.UserBalance.Dock = DockStyle.Fill;
+            this.UserBalance.Margin = new Padding(4, 6, 4, 6);
+
+            this.UserDOB.Format = DateTimePickerFormat.Short;
+            this.UserDOB.Font = AppTheme.BodyFont;
+            this.UserDOB.Dock = DockStyle.Fill;
+            this.UserDOB.Margin = new Padding(4, 6, 4, 6);
+            this.UserDOB.ValueChanged += new System.EventHandler(this.UserDOB_ValueChanged);
+
+            AppTheme.StyleTextBox(this.UserAge, readOnly: true);
+            this.UserAge.Dock = DockStyle.Fill;
+            this.UserAge.Margin = new Padding(4, 6, 4, 6);
+
+            grid.Controls.Add(MakeFieldLabel("الرصيد الحالي"), 0, 2);
+            grid.Controls.Add(this.UserBalance, 1, 2);
+            grid.Controls.Add(MakeFieldLabel("تاريخ الميلاد"), 2, 2);
+            grid.Controls.Add(this.UserDOB, 3, 2);
+            grid.Controls.Add(MakeFieldLabel("العمر"), 4, 2);
+            grid.Controls.Add(this.UserAge, 5, 2);
+
+            // Row 3: Department & Job Pickers
+            this.IbUserClass.Text = "القسم التابع ↗";
+            this.IbUserClass.Font = AppTheme.LabelBoldFont;
+            this.IbUserClass.ForeColor = AppTheme.AccentPrimary;
+            this.IbUserClass.Cursor = Cursors.Hand;
+            this.IbUserClass.Dock = DockStyle.Fill;
+            this.IbUserClass.TextAlign = ContentAlignment.MiddleRight;
+            this.IbUserClass.Click += new System.EventHandler(this.IbUserClass_Click);
+
+            var classPickerBox = BuildPickerField(this.UserClass, this.btn_chooseClass, this.btn_chooseClass_Click);
+
+            this.IbUserJob.Text = "الوظيفة ↗";
+            this.IbUserJob.Font = AppTheme.LabelBoldFont;
+            this.IbUserJob.ForeColor = AppTheme.AccentPrimary;
+            this.IbUserJob.Cursor = Cursors.Hand;
+            this.IbUserJob.Dock = DockStyle.Fill;
+            this.IbUserJob.TextAlign = ContentAlignment.MiddleRight;
+            this.IbUserJob.Click += new System.EventHandler(this.IbUserJob_Click);
+
+            var jobPickerBox = BuildPickerField(this.UserJob, this.btn_chooseJob, this.btn_chooseJob_Click);
+
+            grid.Controls.Add(this.IbUserClass, 0, 3);
+            grid.Controls.Add(classPickerBox, 1, 3);
+            grid.SetColumnSpan(classPickerBox, 2);
+            grid.Controls.Add(this.IbUserJob, 3, 3);
+            grid.Controls.Add(jobPickerBox, 4, 3);
+            grid.SetColumnSpan(jobPickerBox, 2);
+
+            this.tabPage1.Controls.Add(grid);
+        }
+
+        private static Panel BuildPickerField(TextBox textBox, Button button, System.EventHandler onClick)
+        {
+            var holder = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1,
+                Margin = new Padding(0)
+            };
+            holder.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            holder.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 82F));
+
+            AppTheme.StyleTextBox(textBox, readOnly: true);
+            textBox.Dock = DockStyle.Fill;
+            textBox.Margin = new Padding(4, 6, 4, 6);
+
+            button.Text = "اختيار...";
+            AppTheme.StyleSecondaryButton(button, 26);
+            button.MinimumSize = new Size(74, 26);
+            button.Dock = DockStyle.Fill;
+            button.Margin = new Padding(2, 5, 4, 5);
+            button.Click += onClick;
+
+            holder.Controls.Add(textBox, 0, 0);
+            holder.Controls.Add(button, 1, 0);
+            return holder;
+        }
+
+        private void BuildScheduleTab()
+        {
+            this.tabPage2.Text = "الراتب ومواعيد العمل";
+            this.tabPage2.BackColor = AppTheme.CardSurface;
+            this.tabPage2.Padding = new Padding(12);
+
+            var layout = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 2
+            };
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+
+            var daysGrid = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 8,
+                RowCount = 3
+            };
+            daysGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
+            for (int c = 1; c < 8; c++)
+            {
+                daysGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.28F));
+            }
+            daysGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 32F));
+            daysGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 34F));
+            daysGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 34F));
+
+            daysGrid.Controls.Add(MakeFieldLabel("اليوم"), 0, 0);
+            daysGrid.Controls.Add(MakeFieldLabel("من الساعة"), 0, 1);
+            daysGrid.Controls.Add(MakeFieldLabel("حتى الساعة"), 0, 2);
+
+            AddScheduleColumn(daysGrid, 1, "السبت", this.UserSut, this.UserSutFrom, this.UserSutTO);
+            AddScheduleColumn(daysGrid, 2, "الأحد", this.UserSun, this.UserSunFrom, this.UserSunTo);
+            AddScheduleColumn(daysGrid, 3, "الاثنين", this.UserMon, this.UserMonFrom, this.UserMonTo);
+            AddScheduleColumn(daysGrid, 4, "الثلاثاء", this.UserTue, this.UserTueFrom, this.UserTueTo);
+            AddScheduleColumn(daysGrid, 5, "الأربعاء", this.UserWed, this.UserWedFrom, this.UserWedTo);
+            AddScheduleColumn(daysGrid, 6, "الخميس", this.UserThu, this.UserThuFrom, this.UserThuTo);
+            AddScheduleColumn(daysGrid, 7, "الجمعة", this.UserFri, this.UserFriFrom, this.UserFriTo);
+
+            var salaryRow = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                FlowDirection = FlowDirection.LeftToRight,
+                Padding = new Padding(0, 6, 0, 0)
+            };
+            var lblSalary = new Label
+            {
+                Text = "الراتب الشهري:",
+                Font = AppTheme.LabelBoldFont,
+                AutoSize = true,
+                Padding = new Padding(4, 6, 8, 2)
+            };
+            AppTheme.StyleTextBox(this.UserContractMonthSalary);
+            this.UserContractMonthSalary.Width = 180;
+            salaryRow.Controls.Add(lblSalary);
+            salaryRow.Controls.Add(this.UserContractMonthSalary);
+
+            layout.Controls.Add(daysGrid, 0, 0);
+            layout.Controls.Add(salaryRow, 0, 1);
+            this.tabPage2.Controls.Add(layout);
+        }
+
+        private static void AddScheduleColumn(
+            TableLayoutPanel table, int colIndex, string dayText,
+            CheckBox chk, DateTimePicker fromPicker, DateTimePicker toPicker)
+        {
+            chk.Text = dayText;
+            chk.Font = AppTheme.LabelBoldFont;
+            chk.Dock = DockStyle.Fill;
+            chk.CheckAlign = ContentAlignment.MiddleLeft;
+
+            fromPicker.Format = DateTimePickerFormat.Time;
+            fromPicker.ShowUpDown = true;
+            fromPicker.Font = AppTheme.BodyFont;
+            fromPicker.Dock = DockStyle.Fill;
+            fromPicker.Margin = new Padding(3, 5, 3, 5);
+
+            toPicker.Format = DateTimePickerFormat.Time;
+            toPicker.ShowUpDown = true;
+            toPicker.Font = AppTheme.BodyFont;
+            toPicker.Dock = DockStyle.Fill;
+            toPicker.Margin = new Padding(3, 5, 3, 5);
+
+            table.Controls.Add(chk, colIndex, 0);
+            table.Controls.Add(fromPicker, colIndex, 1);
+            table.Controls.Add(toPicker, colIndex, 2);
+        }
+
+        private void BuildAccountTab()
+        {
+            this.tabPage3.Text = "صلاحية الدخول للبرنامج";
+            this.tabPage3.BackColor = AppTheme.CardSurface;
+            this.tabPage3.Padding = new Padding(20);
+
+            var grid = new TableLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                Height = 145,
+                ColumnCount = 3,
+                RowCount = 3
+            };
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130F));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 260F));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+
+            this.UserForProgram.Text = "تفعيل دخول الموظف إلى البرنامج";
+            this.UserForProgram.Font = AppTheme.LabelBoldFont;
+            this.UserForProgram.Dock = DockStyle.Fill;
+            this.UserForProgram.CheckedChanged += new System.EventHandler(this.UserForProgram_CheckedChanged);
+            grid.Controls.Add(this.UserForProgram, 0, 0);
+            grid.SetColumnSpan(this.UserForProgram, 2);
+
+            AppTheme.StyleTextBox(this.UserName);
+            this.UserName.Enabled = false;
+            this.UserName.Dock = DockStyle.Fill;
+            this.UserName.Margin = new Padding(4, 7, 4, 7);
+
+            AppTheme.StyleTextBox(this.UserPassword);
+            this.UserPassword.Enabled = false;
+            this.UserPassword.UseSystemPasswordChar = true;
+            this.UserPassword.Dock = DockStyle.Fill;
+            this.UserPassword.Margin = new Padding(4, 7, 4, 7);
+
+            this.ck_password.Text = "إظهار كلمة المرور";
+            this.ck_password.Font = AppTheme.BodyFont;
+            this.ck_password.Dock = DockStyle.Fill;
+            this.ck_password.Margin = new Padding(10, 4, 4, 4);
+            this.ck_password.CheckedChanged += new System.EventHandler(this.ck_password_CheckedChanged);
+
+            grid.Controls.Add(MakeFieldLabel("اسم المستخدم"), 0, 1);
+            grid.Controls.Add(this.UserName, 1, 1);
+            grid.Controls.Add(MakeFieldLabel("كلمة المرور"), 0, 2);
+            grid.Controls.Add(this.UserPassword, 1, 2);
+            grid.Controls.Add(this.ck_password, 2, 2);
+
+            this.tabPage3.Controls.Add(grid);
+        }
+
+        private void BuildVacationTab()
+        {
+            this.tabPage4.Text = "الإجازات";
+            this.tabPage4.BackColor = AppTheme.CardSurface;
+            this.tabPage4.Padding = new Padding(20);
+
+            var grid = new TableLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                Height = 140,
+                ColumnCount = 2,
+                RowCount = 3
+            };
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180F));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 200F));
+            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+
+            AppTheme.StyleTextBox(this.textBox1);
+            this.textBox1.Text = "21";
+            this.textBox1.TextAlign = HorizontalAlignment.Center;
+            this.textBox1.Dock = DockStyle.Fill;
+            this.textBox1.Margin = new Padding(4, 6, 4, 6);
+            this.textBox1.TextChanged += new System.EventHandler(this.VacationBalance_TextChanged);
+
+            AppTheme.StyleTextBox(this.textBox3);
+            this.textBox3.Text = "7";
+            this.textBox3.TextAlign = HorizontalAlignment.Center;
+            this.textBox3.Dock = DockStyle.Fill;
+            this.textBox3.Margin = new Padding(4, 6, 4, 6);
+            this.textBox3.TextChanged += new System.EventHandler(this.VacationBalance_TextChanged);
+
+            AppTheme.StyleTextBox(this.textBox2, readOnly: true);
+            this.textBox2.Text = "28";
+            this.textBox2.Font = AppTheme.LabelBoldFont;
+            this.textBox2.TextAlign = HorizontalAlignment.Center;
+            this.textBox2.Dock = DockStyle.Fill;
+            this.textBox2.Margin = new Padding(4, 6, 4, 6);
+
+            grid.Controls.Add(MakeFieldLabel("رصيد الإجازات الاعتيادية"), 0, 0);
+            grid.Controls.Add(this.textBox1, 1, 0);
+            grid.Controls.Add(MakeFieldLabel("رصيد الإجازات العارضة"), 0, 1);
+            grid.Controls.Add(this.textBox3, 1, 1);
+            grid.Controls.Add(MakeFieldLabel("إجمالي الرصيد"), 0, 2);
+            grid.Controls.Add(this.textBox2, 1, 2);
+
+            this.tabPage4.Controls.Add(grid);
+        }
+
+        private static Label MakeFieldLabel(string text)
+        {
+            return new Label
+            {
+                Text = text,
+                Font = AppTheme.LabelBoldFont,
+                ForeColor = AppTheme.TextPrimary,
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleRight
+            };
+        }
+
+        private static void ConfigureActionButton(Button btn, string text, System.Action<Button, int> styleFn, System.EventHandler onClick)
+        {
+            btn.Text = text;
+            btn.Dock = DockStyle.Fill;
+            btn.Margin = new Padding(4, 4, 4, 0);
+            styleFn(btn, 40);
+            btn.Click += onClick;
+        }
+
+        private TabControl tabControl1;
+        private TabPage tabPage1;
+        private TabPage tabPage2;
+        private TabPage tabPage3;
+        private TabPage tabPage4;
+        private Label UserID;
+        private ComboBox UserGender;
+        private Button btn_chooseJob;
+        private TextBox UserJob;
+        private Label IbUserJob;
+        private Button btn_chooseClass;
+        private TextBox UserClass;
+        private Label IbUserClass;
+        private TextBox UserAge;
+        private TextBox UserBalance;
+        private TextBox UserAddress;
+        private TextBox UserPhone;
+        private TextBox UserFullNAmecom;
+        private DataGridView dgv;
+        private Label Ibl_count;
+        private Button btn_new;
+        private Button btn_save;
+        private Button btn_update;
+        private Button btn_delete;
+        private Button btn_search;
+        private Button btn_print;
+        private Button btn_close;
+        private TextBox UserContractMonthSalary;
+        private DateTimePicker UserFriTo;
+        private DateTimePicker UserFriFrom;
+        private DateTimePicker UserThuTo;
+        private DateTimePicker UserThuFrom;
+        private DateTimePicker UserWedTo;
+        private DateTimePicker UserWedFrom;
+        private DateTimePicker UserTueTo;
+        private DateTimePicker UserTueFrom;
+        private DateTimePicker UserMonTo;
+        private DateTimePicker UserMonFrom;
+        private DateTimePicker UserSunTo;
+        private DateTimePicker UserSunFrom;
+        private DateTimePicker UserSutTO;
+        private DateTimePicker UserSutFrom;
+        private CheckBox UserFri;
+        private CheckBox UserThu;
+        private CheckBox UserWed;
+        private CheckBox UserTue;
+        private CheckBox UserMon;
+        private CheckBox UserSun;
+        private CheckBox UserSut;
+        private CheckBox ck_password;
+        private TextBox UserPassword;
+        private TextBox UserName;
+        private CheckBox UserForProgram;
+        private TextBox textBox3;
+        private TextBox textBox2;
+        private TextBox textBox1;
+        private DataGridViewTextBoxColumn Column1;
+        private DataGridViewTextBoxColumn Column2;
+        private DataGridViewTextBoxColumn Column3;
+        private DataGridViewButtonColumn Column4;
+        private DataGridViewButtonColumn Column5;
+        private DateTimePicker UserDOB;
     }
 }

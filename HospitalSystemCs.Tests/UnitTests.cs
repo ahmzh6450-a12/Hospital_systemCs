@@ -1,6 +1,9 @@
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 using Hospital_systemCs;
+using Hospital_systemCs.Services;
+using Hospital_systemCs.UI;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace HospitalSystemCs.Tests
@@ -70,6 +73,34 @@ namespace HospitalSystemCs.Tests
         {
             var gen = new GeneralClass();
             gen.GetNewID("1=1; --", "Classes");
+        }
+
+        [TestMethod]
+        public void AllForms_InitializeWithUnifiedThemeAndMinimumSize()
+        {
+            Form[] forms =
+            {
+                new MainPage(),
+                new Users(),
+                new Users_Search(),
+                new Classes(),
+                new Classes_Search(),
+                new Jobs(),
+                new Jobs_Search(),
+                new LoginForm()
+            };
+
+            foreach (Form form in forms)
+            {
+                using (form)
+                {
+                    Assert.AreEqual(RightToLeft.Yes, form.RightToLeft, form.Name);
+                    Assert.AreEqual(AppTheme.SurfaceBackground, form.BackColor, form.Name);
+                    Assert.IsTrue(form.MinimumSize.Width >= 420, form.Name);
+                    Assert.IsTrue(form.MinimumSize.Height >= 285, form.Name);
+                    Assert.AreNotEqual(FormWindowState.Minimized, form.WindowState, form.Name);
+                }
+            }
         }
     }
 }

@@ -1,3 +1,5 @@
+using Hospital_systemCs.UI;
+
 namespace Hospital_systemCs
 {
     partial class LoginForm
@@ -13,96 +15,104 @@ namespace Hospital_systemCs
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
         private void InitializeComponent()
         {
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.lblUser = new System.Windows.Forms.Label();
             this.txtUsername = new System.Windows.Forms.TextBox();
-            this.lblPass = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
-            this.lblHint = new System.Windows.Forms.Label();
             this.btnLogin = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
             this.SuspendLayout();
 
-            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(23, 107, 91);
-            this.lblTitle.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTitle.Font = new System.Drawing.Font("Tahoma", 13F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Size = new System.Drawing.Size(380, 48);
-            this.lblTitle.Text = "تسجيل دخول مستخدم البرنامج";
-            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-
-            this.lblUser.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.lblUser.Location = new System.Drawing.Point(245, 70);
-            this.lblUser.Size = new System.Drawing.Size(110, 24);
-            this.lblUser.Text = "اسم المستخدم";
-
-            this.txtUsername.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.txtUsername.Location = new System.Drawing.Point(32, 70);
-            this.txtUsername.Size = new System.Drawing.Size(205, 24);
-
-            this.lblPass.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.lblPass.Location = new System.Drawing.Point(245, 110);
-            this.lblPass.Size = new System.Drawing.Size(110, 24);
-            this.lblPass.Text = "كلمة المرور";
-
-            this.txtPassword.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.txtPassword.Location = new System.Drawing.Point(32, 110);
-            this.txtPassword.Size = new System.Drawing.Size(205, 24);
-            this.txtPassword.UseSystemPasswordChar = true;
-
-            this.lblHint.Font = new System.Drawing.Font("Tahoma", 8.5F);
-            this.lblHint.ForeColor = System.Drawing.Color.DimGray;
-            this.lblHint.Location = new System.Drawing.Point(32, 146);
-            this.lblHint.Size = new System.Drawing.Size(320, 20);
-            this.lblHint.Text = "الحساب الافتراضي: admin / admin123";
-
-            this.btnLogin.BackColor = System.Drawing.Color.FromArgb(23, 107, 91);
-            this.btnLogin.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.btnLogin.ForeColor = System.Drawing.Color.White;
-            this.btnLogin.Location = new System.Drawing.Point(195, 180);
-            this.btnLogin.Size = new System.Drawing.Size(140, 38);
-            this.btnLogin.Text = "دخول";
-            this.btnLogin.UseVisualStyleBackColor = false;
-            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
-
-            this.btnCancel.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.btnCancel.Location = new System.Drawing.Point(32, 180);
-            this.btnCancel.Size = new System.Drawing.Size(140, 38);
-            this.btnCancel.Text = "إلغاء";
-            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
-
-            this.AcceptButton = this.btnLogin;
-            this.BackColor = System.Drawing.Color.FromArgb(242, 244, 247);
-            this.ClientSize = new System.Drawing.Size(380, 240);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.btnLogin);
-            this.Controls.Add(this.lblHint);
-            this.Controls.Add(this.txtPassword);
-            this.Controls.Add(this.lblPass);
-            this.Controls.Add(this.txtUsername);
-            this.Controls.Add(this.lblUser);
-            this.Controls.Add(this.lblTitle);
+            AppTheme.ConfigureForm(this, "تسجيل الدخول", 420, 285, 420, 285);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
+
+            var header = AppTheme.CreateHeaderBanner("تسجيل دخول مستخدم البرنامج");
+
+            var container = new System.Windows.Forms.TableLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                Padding = new System.Windows.Forms.Padding(20, 16, 20, 16),
+                ColumnCount = 2,
+                RowCount = 4
+            };
+            container.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
+            container.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            container.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            container.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            container.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 28F));
+            container.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+
+            var lblUser = new System.Windows.Forms.Label
+            {
+                Text = "اسم المستخدم",
+                Font = AppTheme.LabelBoldFont,
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                TextAlign = System.Drawing.ContentAlignment.MiddleRight
+            };
+            AppTheme.StyleTextBox(this.txtUsername);
+            this.txtUsername.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtUsername.Margin = new System.Windows.Forms.Padding(0, 6, 0, 6);
+
+            var lblPass = new System.Windows.Forms.Label
+            {
+                Text = "كلمة المرور",
+                Font = AppTheme.LabelBoldFont,
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                TextAlign = System.Drawing.ContentAlignment.MiddleRight
+            };
+            AppTheme.StyleTextBox(this.txtPassword);
+            this.txtPassword.UseSystemPasswordChar = true;
+            this.txtPassword.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtPassword.Margin = new System.Windows.Forms.Padding(0, 6, 0, 6);
+
+            var lblHint = new System.Windows.Forms.Label
+            {
+                Text = "الحساب الافتراضي: admin / admin123",
+                ForeColor = AppTheme.TextMuted,
+                Font = AppTheme.SubtitleFont,
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                TextAlign = System.Drawing.ContentAlignment.MiddleRight
+            };
+
+            var actions = new System.Windows.Forms.FlowLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                FlowDirection = System.Windows.Forms.FlowDirection.LeftToRight,
+                Padding = new System.Windows.Forms.Padding(0, 10, 0, 0)
+            };
+
+            this.btnLogin.Text = "دخول";
+            this.btnLogin.Size = new System.Drawing.Size(140, 40);
+            AppTheme.StylePrimaryButton(this.btnLogin);
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
+
+            this.btnCancel.Text = "إلغاء";
+            this.btnCancel.Size = new System.Drawing.Size(120, 40);
+            AppTheme.StyleSecondaryButton(this.btnCancel);
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
+
+            actions.Controls.Add(this.btnLogin);
+            actions.Controls.Add(this.btnCancel);
+
+            container.Controls.Add(lblUser, 0, 0);
+            container.Controls.Add(this.txtUsername, 1, 0);
+            container.Controls.Add(lblPass, 0, 1);
+            container.Controls.Add(this.txtPassword, 1, 1);
+            container.Controls.Add(lblHint, 0, 2);
+            container.SetColumnSpan(lblHint, 2);
+            container.Controls.Add(actions, 0, 3);
+            container.SetColumnSpan(actions, 2);
+
+            this.AcceptButton = this.btnLogin;
+            this.Controls.Add(container);
+            this.Controls.Add(header);
             this.Name = "LoginForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "تسجيل الدخول";
             this.ResumeLayout(false);
-            this.PerformLayout();
         }
 
-        #endregion
-
-        private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Label lblUser;
         private System.Windows.Forms.TextBox txtUsername;
-        private System.Windows.Forms.Label lblPass;
         private System.Windows.Forms.TextBox txtPassword;
-        private System.Windows.Forms.Label lblHint;
         private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.Button btnCancel;
     }

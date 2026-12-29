@@ -1,4 +1,6 @@
-﻿namespace Hospital_systemCs
+﻿using Hospital_systemCs.UI;
+
+namespace Hospital_systemCs
 {
     partial class Jobs
     {
@@ -13,14 +15,9 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
         private void InitializeComponent()
         {
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.lblIdLabel = new System.Windows.Forms.Label();
             this.JobID = new System.Windows.Forms.Label();
-            this.lblNameLabel = new System.Windows.Forms.Label();
             this.JobName = new System.Windows.Forms.TextBox();
             this.dgvJobs = new System.Windows.Forms.DataGridView();
             this.colJobId = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -33,119 +30,151 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvJobs)).BeginInit();
             this.SuspendLayout();
 
-            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(23, 107, 91);
-            this.lblTitle.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTitle.Size = new System.Drawing.Size(760, 56);
-            this.lblTitle.Text = "إدارة الوظائف";
-            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            AppTheme.ConfigureForm(this, "إدارة الوظائف", 860, 480, 720, 400);
 
-            this.lblIdLabel.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.lblIdLabel.Location = new System.Drawing.Point(640, 82);
-            this.lblIdLabel.Size = new System.Drawing.Size(96, 26);
-            this.lblIdLabel.Text = "مسلسل";
-            this.lblIdLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            var header = AppTheme.CreateHeaderBanner("إدارة الوظائف", "إضافة وتعديل وحذف المسميات الوظيفية");
 
-            this.JobID.BackColor = System.Drawing.Color.White;
+            var rootLayout = new System.Windows.Forms.TableLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                Padding = new System.Windows.Forms.Padding(16),
+                ColumnCount = 2,
+                RowCount = 2
+            };
+            rootLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            rootLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60F));
+            rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 58F));
+
+            var formCard = AppTheme.CreateCardPanel(new System.Windows.Forms.Padding(16));
+            var formTable = new System.Windows.Forms.TableLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Top,
+                Height = 140,
+                ColumnCount = 2,
+                RowCount = 3
+            };
+            formTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 96F));
+            formTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            formTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
+            formTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
+            formTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
+
+            var lblSection = new System.Windows.Forms.Label
+            {
+                Text = "بيانات الوظيفة",
+                Font = AppTheme.SectionFont,
+                ForeColor = AppTheme.HeaderPrimary,
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                TextAlign = System.Drawing.ContentAlignment.MiddleRight
+            };
+            formTable.Controls.Add(lblSection, 0, 0);
+            formTable.SetColumnSpan(lblSection, 2);
+
+            var lblIdLabel = new System.Windows.Forms.Label
+            {
+                Text = "مسلسل",
+                Font = AppTheme.LabelBoldFont,
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                TextAlign = System.Drawing.ContentAlignment.MiddleRight
+            };
+
+            this.JobID.BackColor = AppTheme.InputReadOnly;
             this.JobID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.JobID.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.JobID.Location = new System.Drawing.Point(450, 82);
-            this.JobID.Size = new System.Drawing.Size(180, 26);
+            this.JobID.Font = AppTheme.LabelBoldFont;
+            this.JobID.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.JobID.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
             this.JobID.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            this.lblNameLabel.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.lblNameLabel.Location = new System.Drawing.Point(640, 120);
-            this.lblNameLabel.Size = new System.Drawing.Size(96, 26);
-            this.lblNameLabel.Text = "الوظيفة";
-            this.lblNameLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            var lblNameLabel = new System.Windows.Forms.Label
+            {
+                Text = "اسم الوظيفة",
+                Font = AppTheme.LabelBoldFont,
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                TextAlign = System.Drawing.ContentAlignment.MiddleRight
+            };
 
-            this.JobName.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.JobName.Location = new System.Drawing.Point(450, 120);
-            this.JobName.Size = new System.Drawing.Size(180, 26);
+            AppTheme.StyleTextBox(this.JobName);
+            this.JobName.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.JobName.Margin = new System.Windows.Forms.Padding(0, 6, 0, 6);
 
-            this.dgvJobs.AllowUserToAddRows = false;
-            this.dgvJobs.BackgroundColor = System.Drawing.Color.White;
-            this.dgvJobs.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvJobs.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-                this.colJobId,
-                this.colJobName,
-                this.colShow
-            });
-            this.dgvJobs.Location = new System.Drawing.Point(16, 82);
-            this.dgvJobs.ReadOnly = true;
-            this.dgvJobs.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.dgvJobs.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvJobs.Size = new System.Drawing.Size(418, 250);
-            this.dgvJobs.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvJobs_CellClick);
+            formTable.Controls.Add(lblIdLabel, 0, 1);
+            formTable.Controls.Add(this.JobID, 1, 1);
+            formTable.Controls.Add(lblNameLabel, 0, 2);
+            formTable.Controls.Add(this.JobName, 1, 2);
+            formCard.Controls.Add(formTable);
+
+            var gridCard = AppTheme.CreateCardPanel(new System.Windows.Forms.Padding(8));
+            AppTheme.StyleGrid(this.dgvJobs);
+            this.dgvJobs.Dock = System.Windows.Forms.DockStyle.Fill;
 
             this.colJobId.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.colJobId.DataPropertyName = "JobID";
             this.colJobId.HeaderText = "كود الوظيفة";
+            this.colJobId.FillWeight = 25F;
 
             this.colJobName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.colJobName.DataPropertyName = "JobName";
             this.colJobName.HeaderText = "اسم الوظيفة";
+            this.colJobName.FillWeight = 55F;
 
             this.colShow.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.colShow.HeaderText = "عرض";
             this.colShow.Text = "عرض";
             this.colShow.UseColumnTextForButtonValue = true;
+            this.colShow.FillWeight = 20F;
 
-            this.btn_New.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.btn_New.Location = new System.Drawing.Point(596, 354);
-            this.btn_New.Size = new System.Drawing.Size(130, 50);
+            this.dgvJobs.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+                this.colJobId, this.colJobName, this.colShow
+            });
+            this.dgvJobs.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvJobs_CellClick);
+            gridCard.Controls.Add(this.dgvJobs);
+
+            var actionBar = new System.Windows.Forms.FlowLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                FlowDirection = System.Windows.Forms.FlowDirection.LeftToRight,
+                Padding = new System.Windows.Forms.Padding(0, 8, 0, 0)
+            };
+
             this.btn_New.Text = "جديد";
+            this.btn_New.Size = new System.Drawing.Size(120, 42);
+            AppTheme.StyleSecondaryButton(this.btn_New);
             this.btn_New.Click += new System.EventHandler(this.btn_New_Click);
 
-            this.btn_Save.BackColor = System.Drawing.Color.FromArgb(23, 107, 91);
-            this.btn_Save.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.btn_Save.ForeColor = System.Drawing.Color.White;
-            this.btn_Save.Location = new System.Drawing.Point(456, 354);
-            this.btn_Save.Size = new System.Drawing.Size(130, 50);
             this.btn_Save.Text = "حفظ";
-            this.btn_Save.UseVisualStyleBackColor = false;
+            this.btn_Save.Size = new System.Drawing.Size(130, 42);
+            AppTheme.StylePrimaryButton(this.btn_Save);
             this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
 
-            this.btn_Delete.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.btn_Delete.ForeColor = System.Drawing.Color.FromArgb(180, 35, 24);
-            this.btn_Delete.Location = new System.Drawing.Point(316, 354);
-            this.btn_Delete.Size = new System.Drawing.Size(130, 50);
             this.btn_Delete.Text = "حذف";
+            this.btn_Delete.Size = new System.Drawing.Size(120, 42);
+            AppTheme.StyleDangerButton(this.btn_Delete);
             this.btn_Delete.Click += new System.EventHandler(this.btn_Delete_Click);
 
-            this.btn_Close.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.btn_Close.Location = new System.Drawing.Point(176, 354);
-            this.btn_Close.Size = new System.Drawing.Size(130, 50);
             this.btn_Close.Text = "إغلاق";
+            this.btn_Close.Size = new System.Drawing.Size(120, 42);
+            AppTheme.StyleSecondaryButton(this.btn_Close);
             this.btn_Close.Click += new System.EventHandler(this.btn_Close_Click);
 
-            this.BackColor = System.Drawing.Color.FromArgb(242, 244, 247);
-            this.ClientSize = new System.Drawing.Size(760, 425);
-            this.Controls.Add(this.btn_Close);
-            this.Controls.Add(this.btn_Delete);
-            this.Controls.Add(this.btn_Save);
-            this.Controls.Add(this.btn_New);
-            this.Controls.Add(this.dgvJobs);
-            this.Controls.Add(this.JobName);
-            this.Controls.Add(this.lblNameLabel);
-            this.Controls.Add(this.JobID);
-            this.Controls.Add(this.lblIdLabel);
-            this.Controls.Add(this.lblTitle);
+            actionBar.Controls.AddRange(new System.Windows.Forms.Control[] {
+                this.btn_New, this.btn_Save, this.btn_Delete, this.btn_Close
+            });
+
+            rootLayout.Controls.Add(formCard, 0, 0);
+            rootLayout.Controls.Add(gridCard, 1, 0);
+            rootLayout.Controls.Add(actionBar, 0, 1);
+            rootLayout.SetColumnSpan(actionBar, 2);
+
+            this.Controls.Add(rootLayout);
+            this.Controls.Add(header);
             this.Name = "Jobs";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Load += new System.EventHandler(this.Jobs_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvJobs)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
         }
 
-        #endregion
-
-        private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Label lblIdLabel;
         internal System.Windows.Forms.Label JobID;
-        private System.Windows.Forms.Label lblNameLabel;
         internal System.Windows.Forms.TextBox JobName;
         internal System.Windows.Forms.DataGridView dgvJobs;
         private System.Windows.Forms.DataGridViewTextBoxColumn colJobId;

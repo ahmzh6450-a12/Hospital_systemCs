@@ -1,8 +1,7 @@
 ﻿using System;
-using System.Drawing;
-using System.Drawing.Printing;
 using System.Globalization;
 using System.Windows.Forms;
+using Hospital_systemCs.Services;
 
 namespace Hospital_systemCs
 {
@@ -401,47 +400,7 @@ namespace Hospital_systemCs
             {
                 return;
             }
-
-            var doc = new PrintDocument();
-            doc.DocumentName = $"بطاقة موظف - {emp.UserFullName}";
-            doc.PrintPage += (s, ev) =>
-            {
-                Graphics g = ev.Graphics;
-                using (var titleFont = new Font("Tahoma", 16, FontStyle.Bold))
-                using (var bodyFont = new Font("Tahoma", 11, FontStyle.Regular))
-                using (var format = new StringFormat(StringFormatFlags.DirectionRightToLeft))
-                {
-                    float x = ev.MarginBounds.Right;
-                    float y = ev.MarginBounds.Top;
-                    g.DrawString("نظام إدارة المستشفى - بطاقة بيانات موظف", titleFont, Brushes.DarkSlateGray, x, y, format);
-                    y += 45;
-                    g.DrawLine(Pens.Gray, ev.MarginBounds.Left, y, ev.MarginBounds.Right, y);
-                    y += 20;
-
-                    string[] lines =
-                    {
-                        $"رقم الموظف: {emp.UserID}",
-                        $"الاسم الكامل: {emp.UserFullName}",
-                        $"النوع: {emp.UserGender}   |   الهاتف: {emp.UserPhone}",
-                        $"العنوان: {emp.UserAddress}",
-                        $"تاريخ الميلاد: {emp.UserDOB:yyyy-MM-dd}   |   العمر: {emp.UserAge}",
-                        $"القسم: {emp.UserClassName}   |   الوظيفة: {emp.UserJobName}",
-                        $"الراتب الشهري: {emp.UserContractMonthSalary:N2}   |   الرصيد الحالي: {emp.UserBalance:N2}",
-                        $"الإجازات الاعتيادية: {emp.UserVacOrdinary}   |   العارضة: {emp.UserVacCasual}   |   الإجمالي: {emp.UserVacTotal}"
-                    };
-
-                    foreach (string line in lines)
-                    {
-                        g.DrawString(line, bodyFont, Brushes.Black, x, y, format);
-                        y += 30;
-                    }
-                }
-            };
-
-            using (var preview = new PrintPreviewDialog { Document = doc, Width = 800, Height = 600 })
-            {
-                preview.ShowDialog(this);
-            }
+            EmployeePrintService.ShowPrintPreview(this, emp);
         }
 
         private void btn_close_Click(object sender, EventArgs e)

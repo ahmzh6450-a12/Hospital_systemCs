@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
+using Hospital_systemCs.UI;
 
 namespace Hospital_systemCs
 {
@@ -10,9 +11,6 @@ namespace Hospital_systemCs
         public MainPage()
         {
             InitializeComponent();
-            this.RightToLeft = RightToLeft.Yes;
-            this.RightToLeftLayout = true;
-            this.Text = "نظام إدارة المستشفى - شؤون الموظفين";
         }
 
         private void MainPage_Load(object sender, EventArgs e)
@@ -30,12 +28,12 @@ namespace Hospital_systemCs
                 lblClassesCount.Text = classes.ToString();
                 lblJobsCount.Text = jobs.ToString();
                 lblDbStatus.Text = $"متصل بقاعدة البيانات ({ConnClass.GetDatabaseName()})";
-                lblDbStatus.ForeColor = System.Drawing.Color.FromArgb(6, 118, 71);
+                lblDbStatus.ForeColor = AppTheme.Success;
             }
             catch (Exception ex)
             {
                 lblDbStatus.Text = $"تعذر الاتصال بقاعدة البيانات: {ex.Message}";
-                lblDbStatus.ForeColor = System.Drawing.Color.FromArgb(180, 35, 24);
+                lblDbStatus.ForeColor = AppTheme.Danger;
             }
         }
 

@@ -89,7 +89,14 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\DepartmentRepository.cs" />
+    <Compile Include="Repositories\EmployeeRepository.cs" />
+    <Compile Include="Repositories\JobRepository.cs" />
+    <Compile Include="Repositories\SqlHelper.cs" />
     <Compile Include="SecurityHelper.cs" />
+    <Compile Include="Services\AgeCalculator.cs" />
+    <Compile Include="Services\EmployeePrintService.cs" />
+    <Compile Include="UI\AppTheme.cs" />
     <Compile Include="Users.cs">
       <SubType>Form</SubType>
     </Compile>

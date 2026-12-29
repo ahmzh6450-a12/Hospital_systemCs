@@ -1,4 +1,6 @@
-﻿namespace Hospital_systemCs
+﻿using Hospital_systemCs.UI;
+
+namespace Hospital_systemCs
 {
     partial class MainPage
     {
@@ -13,8 +15,6 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
         private void InitializeComponent()
         {
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
@@ -27,42 +27,34 @@
             this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.اضافةوظيفةToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.بحثالوظائفToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.headerPanel = new System.Windows.Forms.Panel();
-            this.lblTitle = new System.Windows.Forms.Label();
             this.lblCurrentUser = new System.Windows.Forms.Label();
             this.lblDbStatus = new System.Windows.Forms.Label();
-            this.cardUsers = new System.Windows.Forms.Panel();
             this.lblUsersCount = new System.Windows.Forms.Label();
-            this.lblUsersTitle = new System.Windows.Forms.Label();
-            this.cardClasses = new System.Windows.Forms.Panel();
             this.lblClassesCount = new System.Windows.Forms.Label();
-            this.lblClassesTitle = new System.Windows.Forms.Label();
-            this.cardJobs = new System.Windows.Forms.Panel();
             this.lblJobsCount = new System.Windows.Forms.Label();
-            this.lblJobsTitle = new System.Windows.Forms.Label();
             this.btnQuickUsers = new System.Windows.Forms.Button();
             this.btnQuickSearchUsers = new System.Windows.Forms.Button();
             this.btnQuickClasses = new System.Windows.Forms.Button();
+            this.btnQuickSearchClasses = new System.Windows.Forms.Button();
             this.btnQuickJobs = new System.Windows.Forms.Button();
+            this.btnQuickSearchJobs = new System.Windows.Forms.Button();
             this.btnLoginSwitch = new System.Windows.Forms.Button();
             this.btnRefreshStats = new System.Windows.Forms.Button();
             this.menuStrip1.SuspendLayout();
-            this.headerPanel.SuspendLayout();
-            this.cardUsers.SuspendLayout();
-            this.cardClasses.SuspendLayout();
-            this.cardJobs.SuspendLayout();
             this.SuspendLayout();
 
-            this.menuStrip1.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
-            this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
+            AppTheme.ConfigureForm(this, "نظام إدارة المستشفى - شؤون الموظفين", 980, 620, 780, 520, centerParent: false);
+
+            // Top MenuStrip
+            this.menuStrip1.BackColor = AppTheme.CardSurface;
+            this.menuStrip1.Font = AppTheme.SectionFont;
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(10, 4, 10, 4);
+            this.menuStrip1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
                 this.الموظفينToolStripMenuItem
             });
-            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
-            this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.menuStrip1.Size = new System.Drawing.Size(860, 32);
 
+            this.الموظفينToolStripMenuItem.Text = "شؤون الموظفين والأقسام";
             this.الموظفينToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
                 this.اضافةموظفToolStripMenuItem,
                 this.بحثالموظفToolStripMenuItem,
@@ -73,7 +65,6 @@
                 this.اضافةوظيفةToolStripMenuItem,
                 this.بحثالوظائفToolStripMenuItem
             });
-            this.الموظفينToolStripMenuItem.Text = "شؤون الموظفين والأقسام";
 
             this.اضافةموظفToolStripMenuItem.Text = "إدارة الموظفين (إضافة / تعديل)";
             this.اضافةموظفToolStripMenuItem.Click += new System.EventHandler(this.اضافةموظفToolStripMenuItem_Click);
@@ -93,169 +84,173 @@
             this.بحثالوظائفToolStripMenuItem.Text = "بحث الوظائف";
             this.بحثالوظائفToolStripMenuItem.Click += new System.EventHandler(this.بحثالوظائفToolStripMenuItem_Click);
 
-            this.headerPanel.BackColor = System.Drawing.Color.FromArgb(23, 107, 91);
-            this.headerPanel.Controls.Add(this.lblCurrentUser);
-            this.headerPanel.Controls.Add(this.lblTitle);
-            this.headerPanel.Dock = System.Windows.Forms.DockStyle.Top;
-            this.headerPanel.Size = new System.Drawing.Size(860, 88);
+            // Header Banner + Current User Badge
+            var header = AppTheme.CreateHeaderBanner(
+                "نظام إدارة المستشفى - لوحة التحكم وشؤون الموظفين",
+                "إدارة الموظفين والأقسام والوظائف وصلاحيات الدخول");
 
-            this.lblTitle.Font = new System.Drawing.Font("Tahoma", 18F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Location = new System.Drawing.Point(24, 14);
-            this.lblTitle.Size = new System.Drawing.Size(810, 34);
-            this.lblTitle.Text = "نظام إدارة المستشفى - لوحة التحكم وشؤون الموظفين";
-            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // Main Responsive Dashboard Container
+            var rootLayout = new System.Windows.Forms.TableLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                Padding = new System.Windows.Forms.Padding(22, 18, 22, 14),
+                ColumnCount = 1,
+                RowCount = 4
+            };
+            rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
+            rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 130F));
+            rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 58F));
 
-            this.lblCurrentUser.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.lblCurrentUser.ForeColor = System.Drawing.Color.FromArgb(209, 250, 229);
-            this.lblCurrentUser.Location = new System.Drawing.Point(24, 52);
-            this.lblCurrentUser.Size = new System.Drawing.Size(810, 24);
+            // Top User Bar
+            var userBar = new System.Windows.Forms.TableLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1
+            };
+            userBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            userBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+
             this.lblCurrentUser.Text = "المستخدم الحالي: المدير العام";
-            this.lblCurrentUser.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblCurrentUser.Font = AppTheme.SectionFont;
+            this.lblCurrentUser.ForeColor = AppTheme.HeaderPrimary;
+            this.lblCurrentUser.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblCurrentUser.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 
-            // Summary Cards
-            this.cardUsers.BackColor = System.Drawing.Color.White;
-            this.cardUsers.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.cardUsers.Location = new System.Drawing.Point(568, 150);
-            this.cardUsers.Size = new System.Drawing.Size(250, 115);
-            this.cardUsers.Controls.Add(this.lblUsersCount);
-            this.cardUsers.Controls.Add(this.lblUsersTitle);
+            this.lblDbStatus.Text = "جارٍ التحقق من قاعدة البيانات...";
+            this.lblDbStatus.Font = AppTheme.LabelBoldFont;
+            this.lblDbStatus.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblDbStatus.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-            this.lblUsersCount.Font = new System.Drawing.Font("Tahoma", 26F, System.Drawing.FontStyle.Bold);
-            this.lblUsersCount.ForeColor = System.Drawing.Color.FromArgb(23, 107, 91);
-            this.lblUsersCount.Location = new System.Drawing.Point(10, 16);
-            this.lblUsersCount.Size = new System.Drawing.Size(228, 52);
-            this.lblUsersCount.Text = "0";
-            this.lblUsersCount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            userBar.Controls.Add(this.lblCurrentUser, 0, 0);
+            userBar.Controls.Add(this.lblDbStatus, 1, 0);
 
-            this.lblUsersTitle.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
-            this.lblUsersTitle.Location = new System.Drawing.Point(10, 74);
-            this.lblUsersTitle.Size = new System.Drawing.Size(228, 28);
-            this.lblUsersTitle.Text = "إجمالي الموظفين";
-            this.lblUsersTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // Row 1: 3 Responsive KPI Cards
+            var kpiGrid = new System.Windows.Forms.TableLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                ColumnCount = 3,
+                RowCount = 1,
+                Margin = new System.Windows.Forms.Padding(0, 6, 0, 12)
+            };
+            kpiGrid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
+            kpiGrid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
+            kpiGrid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.34F));
 
-            this.cardClasses.BackColor = System.Drawing.Color.White;
-            this.cardClasses.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.cardClasses.Location = new System.Drawing.Point(304, 150);
-            this.cardClasses.Size = new System.Drawing.Size(250, 115);
-            this.cardClasses.Controls.Add(this.lblClassesCount);
-            this.cardClasses.Controls.Add(this.lblClassesTitle);
+            kpiGrid.Controls.Add(BuildKpiCard("إجمالي الموظفين", this.lblUsersCount), 0, 0);
+            kpiGrid.Controls.Add(BuildKpiCard("إجمالي الأقسام", this.lblClassesCount), 1, 0);
+            kpiGrid.Controls.Add(BuildKpiCard("إجمالي الوظائف", this.lblJobsCount), 2, 0);
 
-            this.lblClassesCount.Font = new System.Drawing.Font("Tahoma", 26F, System.Drawing.FontStyle.Bold);
-            this.lblClassesCount.ForeColor = System.Drawing.Color.FromArgb(23, 107, 91);
-            this.lblClassesCount.Location = new System.Drawing.Point(10, 16);
-            this.lblClassesCount.Size = new System.Drawing.Size(228, 52);
-            this.lblClassesCount.Text = "0";
-            this.lblClassesCount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // Row 2: 3x2 Responsive Quick Action Grid
+            var actionsCard = AppTheme.CreateCardPanel(new System.Windows.Forms.Padding(16));
+            var actionsGrid = new System.Windows.Forms.TableLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                ColumnCount = 3,
+                RowCount = 2
+            };
+            for (int c = 0; c < 3; c++)
+            {
+                actionsGrid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
+            }
+            actionsGrid.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            actionsGrid.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
 
-            this.lblClassesTitle.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
-            this.lblClassesTitle.Location = new System.Drawing.Point(10, 74);
-            this.lblClassesTitle.Size = new System.Drawing.Size(228, 28);
-            this.lblClassesTitle.Text = "إجمالي الأقسام";
-            this.lblClassesTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            ConfigureTileButton(this.btnQuickUsers, "إدارة الموظفين", true, this.اضافةموظفToolStripMenuItem_Click);
+            ConfigureTileButton(this.btnQuickClasses, "إدارة الأقسام", false, this.اضافةقسمToolStripMenuItem_Click);
+            ConfigureTileButton(this.btnQuickJobs, "إدارة الوظائف", false, this.اضافةوظيفةToolStripMenuItem_Click);
+            ConfigureTileButton(this.btnQuickSearchUsers, "بحث الموظفين", false, this.بحثالموظفToolStripMenuItem_Click);
+            ConfigureTileButton(this.btnQuickSearchClasses, "بحث الأقسام", false, this.بحثالاقسامToolStripMenuItem_Click);
+            ConfigureTileButton(this.btnQuickSearchJobs, "بحث الوظائف", false, this.بحثالوظائفToolStripMenuItem_Click);
 
-            this.cardJobs.BackColor = System.Drawing.Color.White;
-            this.cardJobs.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.cardJobs.Location = new System.Drawing.Point(40, 150);
-            this.cardJobs.Size = new System.Drawing.Size(250, 115);
-            this.cardJobs.Controls.Add(this.lblJobsCount);
-            this.cardJobs.Controls.Add(this.lblJobsTitle);
+            actionsGrid.Controls.Add(this.btnQuickUsers, 0, 0);
+            actionsGrid.Controls.Add(this.btnQuickClasses, 1, 0);
+            actionsGrid.Controls.Add(this.btnQuickJobs, 2, 0);
+            actionsGrid.Controls.Add(this.btnQuickSearchUsers, 0, 1);
+            actionsGrid.Controls.Add(this.btnQuickSearchClasses, 1, 1);
+            actionsGrid.Controls.Add(this.btnQuickSearchJobs, 2, 1);
+            actionsCard.Controls.Add(actionsGrid);
 
-            this.lblJobsCount.Font = new System.Drawing.Font("Tahoma", 26F, System.Drawing.FontStyle.Bold);
-            this.lblJobsCount.ForeColor = System.Drawing.Color.FromArgb(23, 107, 91);
-            this.lblJobsCount.Location = new System.Drawing.Point(10, 16);
-            this.lblJobsCount.Size = new System.Drawing.Size(228, 52);
-            this.lblJobsCount.Text = "0";
-            this.lblJobsCount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // Row 3: Bottom Session Controls
+            var bottomBar = new System.Windows.Forms.FlowLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                FlowDirection = System.Windows.Forms.FlowDirection.LeftToRight,
+                Padding = new System.Windows.Forms.Padding(0, 10, 0, 0)
+            };
 
-            this.lblJobsTitle.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
-            this.lblJobsTitle.Location = new System.Drawing.Point(10, 74);
-            this.lblJobsTitle.Size = new System.Drawing.Size(228, 28);
-            this.lblJobsTitle.Text = "إجمالي الوظائف";
-            this.lblJobsTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-
-            // Quick Actions
-            this.btnQuickUsers.BackColor = System.Drawing.Color.FromArgb(23, 107, 91);
-            this.btnQuickUsers.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
-            this.btnQuickUsers.ForeColor = System.Drawing.Color.White;
-            this.btnQuickUsers.Location = new System.Drawing.Point(568, 290);
-            this.btnQuickUsers.Size = new System.Drawing.Size(250, 56);
-            this.btnQuickUsers.Text = "إدارة الموظفين";
-            this.btnQuickUsers.UseVisualStyleBackColor = false;
-            this.btnQuickUsers.Click += new System.EventHandler(this.اضافةموظفToolStripMenuItem_Click);
-
-            this.btnQuickSearchUsers.BackColor = System.Drawing.Color.White;
-            this.btnQuickSearchUsers.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
-            this.btnQuickSearchUsers.Location = new System.Drawing.Point(568, 360);
-            this.btnQuickSearchUsers.Size = new System.Drawing.Size(250, 56);
-            this.btnQuickSearchUsers.Text = "بحث الموظفين";
-            this.btnQuickSearchUsers.Click += new System.EventHandler(this.بحثالموظفToolStripMenuItem_Click);
-
-            this.btnQuickClasses.BackColor = System.Drawing.Color.White;
-            this.btnQuickClasses.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
-            this.btnQuickClasses.Location = new System.Drawing.Point(304, 290);
-            this.btnQuickClasses.Size = new System.Drawing.Size(250, 56);
-            this.btnQuickClasses.Text = "إدارة الأقسام";
-            this.btnQuickClasses.Click += new System.EventHandler(this.اضافةقسمToolStripMenuItem_Click);
-
-            this.btnQuickJobs.BackColor = System.Drawing.Color.White;
-            this.btnQuickJobs.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
-            this.btnQuickJobs.Location = new System.Drawing.Point(40, 290);
-            this.btnQuickJobs.Size = new System.Drawing.Size(250, 56);
-            this.btnQuickJobs.Text = "إدارة الوظائف";
-            this.btnQuickJobs.Click += new System.EventHandler(this.اضافةوظيفةToolStripMenuItem_Click);
-
-            this.btnLoginSwitch.BackColor = System.Drawing.Color.White;
-            this.btnLoginSwitch.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.btnLoginSwitch.Location = new System.Drawing.Point(304, 360);
-            this.btnLoginSwitch.Size = new System.Drawing.Size(250, 56);
             this.btnLoginSwitch.Text = "تسجيل الدخول / تبديل المستخدم";
+            this.btnLoginSwitch.Size = new System.Drawing.Size(230, 42);
+            AppTheme.StyleSecondaryButton(this.btnLoginSwitch);
             this.btnLoginSwitch.Click += new System.EventHandler(this.btnLoginSwitch_Click);
 
-            this.btnRefreshStats.BackColor = System.Drawing.Color.White;
-            this.btnRefreshStats.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.btnRefreshStats.Location = new System.Drawing.Point(40, 360);
-            this.btnRefreshStats.Size = new System.Drawing.Size(250, 56);
             this.btnRefreshStats.Text = "تحديث الإحصائيات";
+            this.btnRefreshStats.Size = new System.Drawing.Size(170, 42);
+            AppTheme.StyleSecondaryButton(this.btnRefreshStats);
             this.btnRefreshStats.Click += new System.EventHandler(this.btnRefreshStats_Click);
 
-            this.lblDbStatus.Font = new System.Drawing.Font("Tahoma", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblDbStatus.Location = new System.Drawing.Point(40, 445);
-            this.lblDbStatus.Size = new System.Drawing.Size(778, 30);
-            this.lblDbStatus.Text = "جارٍ التحقق من قاعدة البيانات...";
-            this.lblDbStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            bottomBar.Controls.Add(this.btnLoginSwitch);
+            bottomBar.Controls.Add(this.btnRefreshStats);
 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(242, 244, 247);
-            this.ClientSize = new System.Drawing.Size(860, 500);
-            this.Controls.Add(this.lblDbStatus);
-            this.Controls.Add(this.btnRefreshStats);
-            this.Controls.Add(this.btnLoginSwitch);
-            this.Controls.Add(this.btnQuickJobs);
-            this.Controls.Add(this.btnQuickClasses);
-            this.Controls.Add(this.btnQuickSearchUsers);
-            this.Controls.Add(this.btnQuickUsers);
-            this.Controls.Add(this.cardJobs);
-            this.Controls.Add(this.cardClasses);
-            this.Controls.Add(this.cardUsers);
-            this.Controls.Add(this.headerPanel);
+            rootLayout.Controls.Add(userBar, 0, 0);
+            rootLayout.Controls.Add(kpiGrid, 0, 1);
+            rootLayout.Controls.Add(actionsCard, 0, 2);
+            rootLayout.Controls.Add(bottomBar, 0, 3);
+
+            this.Controls.Add(rootLayout);
+            this.Controls.Add(header);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
             this.Name = "MainPage";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.MainPage_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
-            this.headerPanel.ResumeLayout(false);
-            this.cardUsers.ResumeLayout(false);
-            this.cardClasses.ResumeLayout(false);
-            this.cardJobs.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
         }
 
-        #endregion
+        private static System.Windows.Forms.Panel BuildKpiCard(string title, System.Windows.Forms.Label valueLabel)
+        {
+            var card = AppTheme.CreateCardPanel(new System.Windows.Forms.Padding(12));
+            card.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+
+            valueLabel.Text = "0";
+            valueLabel.Font = AppTheme.KpiFont;
+            valueLabel.ForeColor = AppTheme.AccentPrimary;
+            valueLabel.Dock = System.Windows.Forms.DockStyle.Top;
+            valueLabel.Height = 56;
+            valueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
+            var lblTitle = new System.Windows.Forms.Label
+            {
+                Text = title,
+                Font = AppTheme.SectionFont,
+                ForeColor = AppTheme.TextMuted,
+                Dock = System.Windows.Forms.DockStyle.Fill,
+                TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+            };
+
+            card.Controls.Add(lblTitle);
+            card.Controls.Add(valueLabel);
+            return card;
+        }
+
+        private static void ConfigureTileButton(System.Windows.Forms.Button btn, string text, bool primary, System.EventHandler onClick)
+        {
+            btn.Text = text;
+            btn.Dock = System.Windows.Forms.DockStyle.Fill;
+            btn.Margin = new System.Windows.Forms.Padding(8);
+            if (primary)
+            {
+                AppTheme.StylePrimaryButton(btn, 48);
+            }
+            else
+            {
+                AppTheme.StyleSecondaryButton(btn, 48);
+            }
+            btn.Click += onClick;
+        }
 
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem الموظفينToolStripMenuItem;
@@ -267,23 +262,17 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
         private System.Windows.Forms.ToolStripMenuItem اضافةوظيفةToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem بحثالوظائفToolStripMenuItem;
-        private System.Windows.Forms.Panel headerPanel;
-        private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Label lblCurrentUser;
         private System.Windows.Forms.Label lblDbStatus;
-        private System.Windows.Forms.Panel cardUsers;
         private System.Windows.Forms.Label lblUsersCount;
-        private System.Windows.Forms.Label lblUsersTitle;
-        private System.Windows.Forms.Panel cardClasses;
         private System.Windows.Forms.Label lblClassesCount;
-        private System.Windows.Forms.Label lblClassesTitle;
-        private System.Windows.Forms.Panel cardJobs;
         private System.Windows.Forms.Label lblJobsCount;
-        private System.Windows.Forms.Label lblJobsTitle;
         private System.Windows.Forms.Button btnQuickUsers;
         private System.Windows.Forms.Button btnQuickSearchUsers;
         private System.Windows.Forms.Button btnQuickClasses;
+        private System.Windows.Forms.Button btnQuickSearchClasses;
         private System.Windows.Forms.Button btnQuickJobs;
+        private System.Windows.Forms.Button btnQuickSearchJobs;
         private System.Windows.Forms.Button btnLoginSwitch;
         private System.Windows.Forms.Button btnRefreshStats;
     }
